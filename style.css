@@ -102,3 +102,5 @@ tbody tr:nth-child(even) { background: var(--row-alt); }
 .headline { margin: 16px 0 24px; }
 .headline .big { font-family: "Share Tech Mono", monospace; font-size: 72px; line-height: 1; color: var(--accent); }
 .headline .unit { font-size: 22px; color: var(--muted); }
+.hash code { font-size: 12px; word-break: break-all; }
+.hash { min-width: 12em; }
