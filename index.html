@@ -79,23 +79,6 @@
       </tbody>
     </table>
 
-    <h3>Definitions</h3>
-    <dl>
-      <dt>PP</dt>
-      <dd>Prompt processing: input tokens read per second.</dd>
-      <dt>TG</dt>
-      <dd>Token generation: output tokens written per second.</dd>
-      <dt>edit</dt>
-      <dd>Rewrite a code file given in the prompt. Output repeats the input, so drafts are easy to guess.</dd>
-      <dt>novel</dt>
-      <dd>Write new text. Harder to draft.</dd>
-      <dt>Draft accepted</dt>
-      <dd>Share of tokens guessed by the MTP head that the full model kept.</dd>
-      <dt>MTP</dt>
-      <dd>Multi-token prediction: a small head that guesses the next few tokens, which the model checks in one pass.</dd>
-      <dt>Engram table</dt>
-      <dd>Qwen4's n-gram embedding lookup table. A lookup, not a matrix multiply, so it stays in system RAM.</dd>
-    </dl>
   </section>
 
   <section id="llama-cpp">
