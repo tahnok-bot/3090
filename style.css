@@ -1,0 +1,100 @@
+/* Colours and type from blog.tahnok.me */
+:root {
+  --text: #111;
+  --bg: #fdfdfd;
+  --muted: #828282;
+  --rule: #e8e8e8;
+  --accent: #FF5722;
+  --link: #FF5722;
+  --link-hover: #d53300;
+  --code-bg: #eef;
+  --header-bar: #424242;
+  --row-alt: #f6f6f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text: #e6e6e6;
+    --bg: #161616;
+    --muted: #9a9a9a;
+    --rule: #333;
+    --link: #ff7a50;
+    --link-hover: #ffa07f;
+    --code-bg: #262638;
+    --row-alt: #1e1e1e;
+  }
+}
+:root[data-theme="dark"] {
+  --text: #e6e6e6; --bg: #161616; --muted: #9a9a9a; --rule: #333;
+  --link: #ff7a50; --link-hover: #ffa07f; --code-bg: #262638; --row-alt: #1e1e1e;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Ubuntu, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 300;
+  color: var(--text);
+  background-color: var(--bg);
+}
+.wrapper { max-width: 740px; margin: 0 auto; padding: 0 30px; }
+@media (max-width: 800px) { .wrapper { padding: 0 16px; } }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+.site-header {
+  background: var(--accent);
+  border-top: 5px solid var(--header-bar);
+  font-family: "Share Tech Mono", monospace;
+}
+.site-header .wrapper {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 4px 16px; padding-top: 10px; padding-bottom: 10px;
+}
+.site-title { font-size: 30px; color: #fff; }
+.site-nav a { color: #fff; margin-left: 16px; font-size: 18px; }
+.site-nav a:first-child { margin-left: 0; }
+.site-header a:hover { color: #fff; }
+
+h2, h3 { font-weight: 400; }
+h2 { font-size: 26px; margin: 40px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 20px; margin: 24px 0 8px; }
+
+.post-meta, .caption { color: var(--muted); font-size: 14px; }
+.post-meta { margin-top: 24px; }
+.caption { margin-top: 4px; }
+
+code {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 15px;
+  background-color: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 24px;
+  margin: 0 0 16px;
+}
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 8px;
+  font-size: 15px;
+}
+thead th { border-bottom: 2px solid var(--accent); font-weight: 700; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+td code { overflow-wrap: anywhere; }
+@media (max-width: 600px) { th, td { padding: 6px 6px; } table { font-size: 14px; } }
+tbody tr:nth-child(even) { background: var(--row-alt); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.site-footer { border-top: 1px solid var(--rule); margin-top: 48px; padding: 24px 0; font-size: 14px; }

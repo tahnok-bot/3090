@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3090</title>
+  <meta name="description" content="Local LLMs on one RTX 3090: model, speed, llama.cpp build and settings.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Share+Tech+Mono|Ubuntu:300,400,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="./">3090</a>
+    <nav class="site-nav">
+      <a href="#model">Model</a>
+      <a href="#speed">Speed</a>
+      <a href="#llama-cpp">llama.cpp</a>
+      <a href="#settings">Settings</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrapper">
+
+  <p class="post-meta">Local LLMs on one NVIDIA RTX 3090 (24 GiB). Updated 2026-12-20.</p>
+
+  <section id="model">
+    <h2>Model</h2>
+    <dl>
+      <dt>Model</dt>
+      <dd><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></dd>
+      <dt>GGUF</dt>
+      <dd><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">unsloth/Qwen4-35B-A3B-GGUF</a>, <code>UD-IQ4_XS</code></dd>
+      <dt>Type</dt>
+      <dd>Mixture of experts: 35B total, 3B active</dd>
+      <dt>Experts</dt>
+      <dd>256, 8 active + 1 shared</dd>
+      <dt>Layers</dt>
+      <dd>40</dd>
+      <dt>Draft</dt>
+      <dd>Built-in MTP head</dd>
+      <dt>Vision</dt>
+      <dd>Yes (<code>mmproj-F16.gguf</code>)</dd>
+      <dt>License</dt>
+      <dd>Apache-2.0</dd>
+    </dl>
+
+    <h3>Files</h3>
+    <table>
+      <thead><tr><th>File</th><th class="num">Size</th><th>Runs on</th></tr></thead>
+      <tbody>
+        <tr><td>Shard 1: weights + MTP head</td><td class="num">20.52 GB</td><td>GPU</td></tr>
+        <tr><td>Shard 2: Engram n-gram table</td><td class="num">11.52 GB</td><td>CPU (mmap)</td></tr>
+        <tr><td><code>mmproj-F16.gguf</code></td><td class="num">0.90 GB</td><td>CPU</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="speed">
+    <h2>Speed and resources</h2>
+
+    <table>
+      <thead>
+        <tr><th>Task</th><th class="num">Context</th><th class="num">PP tok/s</th><th class="num">TG tok/s</th><th class="num">Draft accepted</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>edit</td><td class="num">2.6k</td><td class="num">3,617</td><td class="num">295.5</td><td class="num">94%</td></tr>
+        <tr><td>edit</td><td class="num">28k</td><td class="num">4,359</td><td class="num">287.0</td><td class="num">94%</td></tr>
+        <tr><td>edit</td><td class="num">57k</td><td class="num">4,317</td><td class="num">282.7</td><td class="num">96%</td></tr>
+        <tr><td>novel</td><td class="num">0.1k</td><td class="num">916</td><td class="num">301.2</td><td class="num">83%</td></tr>
+        <tr><td>novel</td><td class="num">26k</td><td class="num">4,536</td><td class="num">258.5</td><td class="num">79%</td></tr>
+        <tr><td>novel</td><td class="num">54k</td><td class="num">4,397</td><td class="num">247.8</td><td class="num">78%</td></tr>
+      </tbody>
+    </table>
+    <p class="caption">Measured 2026-12-14 on llama.cpp b13171-mix. Mean of 2 runs, 1,024 tokens generated per run.</p>
+
+    <table>
+      <thead><tr><th>Resource</th><th class="num">Used</th><th class="num">Of</th></tr></thead>
+      <tbody>
+        <tr><td>VRAM, llama-server</td><td class="num">22.2–22.7 GB</td><td class="num">24 GiB</td></tr>
+        <tr><td>VRAM, whole GPU (peak)</td><td class="num">23.0 GB</td><td class="num">24 GiB</td></tr>
+        <tr><td>RAM, Engram table</td><td class="num">11.5 GB</td><td class="num">30 GiB</td></tr>
+        <tr><td>Context</td><td class="num">98,304</td><td class="num">tokens</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Definitions</h3>
+    <dl>
+      <dt>PP</dt>
+      <dd>Prompt processing: input tokens read per second.</dd>
+      <dt>TG</dt>
+      <dd>Token generation: output tokens written per second.</dd>
+      <dt>edit</dt>
+      <dd>Rewrite a code file given in the prompt. Output repeats the input, so drafts are easy to guess.</dd>
+      <dt>novel</dt>
+      <dd>Write new text. Harder to draft.</dd>
+      <dt>Draft accepted</dt>
+      <dd>Share of tokens guessed by the MTP head that the full model kept.</dd>
+      <dt>MTP</dt>
+      <dd>Multi-token prediction: a small head that guesses the next few tokens, which the model checks in one pass.</dd>
+      <dt>Engram table</dt>
+      <dd>Qwen4's n-gram embedding lookup table. A lookup, not a matrix multiply, so it stays in system RAM.</dd>
+    </dl>
+  </section>
+
+  <section id="llama-cpp">
+    <h2>llama.cpp</h2>
+    <dl>
+      <dt>Running</dt>
+      <dd><a href="https://github.com/unslothai/llama.cpp/releases/tag/b13171-mix-fb9792b">unslothai/llama.cpp b13171-mix-fb9792b</a></dd>
+      <dt>Upstream</dt>
+      <dd><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13171">ggml-org/llama.cpp b13171</a> (<a href="https://github.com/ggml-org/llama.cpp">repo</a>)</dd>
+      <dt>Since</dt>
+      <dd>2026-12-14</dd>
+      <dt>Built</dt>
+      <dd>Locally from the release source tarball, CUDA 12.4, <code>sm_86</code></dd>
+      <dt>Mode</dt>
+      <dd>Router (<code>--models-preset</code>, <code>--models-max 1</code>)</dd>
+    </dl>
+  </section>
+
+  <section id="settings">
+    <h2>Settings</h2>
+    <table>
+      <thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><code>n-gpu-layers</code></td><td><code>99</code></td><td>All layers on GPU</td></tr>
+        <tr><td><code>override-tensor</code></td><td><code>per_layer_token_embd=CPU</code></td><td>Engram table in RAM</td></tr>
+        <tr><td><code>no-mmproj-offload</code></td><td><code>true</code></td><td>Vision on CPU, saves VRAM</td></tr>
+        <tr><td><code>ctx-size</code></td><td><code>98304</code></td><td>Largest that fits</td></tr>
+        <tr><td><code>flash-attn</code></td><td><code>on</code></td><td></td></tr>
+        <tr><td><code>cache-type-k</code></td><td><code>q8_0</code></td><td>Half-size KV cache</td></tr>
+        <tr><td><code>cache-type-v</code></td><td><code>q8_0</code></td><td>Half-size KV cache</td></tr>
+        <tr><td><code>cache-ram</code></td><td><code>8192</code></td><td>Prompt cache in RAM, MiB</td></tr>
+        <tr><td><code>parallel</code></td><td><code>1</code></td><td>One user</td></tr>
+        <tr><td><code>batch-size</code></td><td><code>4096</code></td><td></td></tr>
+        <tr><td><code>ubatch-size</code></td><td><code>1024</code></td><td></td></tr>
+        <tr><td><code>spec-type</code></td><td><code>draft-mtp</code></td><td>Use the MTP head</td></tr>
+        <tr><td><code>spec-draft-n-min</code></td><td><code>0</code></td><td></td></tr>
+        <tr><td><code>spec-draft-n-max</code></td><td><code>3</code></td><td>Fastest in testing</td></tr>
+        <tr><td><code>spec-draft-p-min</code></td><td><code>0.0</code></td><td></td></tr>
+        <tr><td><code>temp</code></td><td><code>1.0</code></td><td>Qwen's recommendation</td></tr>
+        <tr><td><code>top-p</code></td><td><code>0.95</code></td><td>Qwen's recommendation</td></tr>
+        <tr><td><code>top-k</code></td><td><code>20</code></td><td>Qwen's recommendation</td></tr>
+        <tr><td><code>min-p</code></td><td><code>0.0</code></td><td>Qwen's recommendation</td></tr>
+        <tr><td><code>presence-penalty</code></td><td><code>0.0</code></td><td></td></tr>
+        <tr><td><code>repeat-penalty</code></td><td><code>1.0</code></td><td>Off</td></tr>
+        <tr><td><code>jinja</code></td><td><code>true</code></td><td>Model's own chat template</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <a href="https://github.com/tahnok-bot/3090">source</a>
+  </div>
+</footer>
+
+</body>
+</html>
