@@ -1,222 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CODE NAME FORGE — NSA-Style Codename Generator (Fictional)</title>
-<meta name="description" content="A fictional, static-site codename generator in the style of names reported in the public record. For entertainment only.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODENAME GENERATOR — NSA-Style SIGINT Names</title>
+<meta name="description" content="Generate fictional NSA-style codenames for programs, operations, devices, personas, projects and facilities. Seeded, exportable, and entirely fictional.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="top-banner" role="note">
-  <span class="banner-dot"></span>
-  UNCLASSIFIED &nbsp;//&nbsp; <strong>FICTIONAL GENERATOR</strong> &nbsp;//&nbsp; NO REAL CLASSIFIED MATERIAL &nbsp;//&nbsp; NOT AFFILIATED WITH THE NSA
+<div class="scanlines" aria-hidden="true"></div>
+<div class="topbar" role="note">
+  <span>⚠ UNCLASSIFIED // FOR TRAINING &amp; ENTERTAINMENT ONLY</span>
+  <span class="topbar-right">NOT AFFILIATED WITH THE NSA · FICTIONAL NAMES ONLY</span>
 </div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Code Name Forge home">
-      <span class="brand-mark" aria-hidden="true">◈</span>
-      <span class="brand-text">CODE&nbsp;NAME&nbsp;<em>FORGE</em></span>
-    </a>
-    <nav aria-label="Primary">
-      <a href="#generator">Generator</a>
-      <a href="#patterns">Patterns</a>
-      <a href="#public-record">Public Record</a>
-      <a href="#about">About</a>
-    </nav>
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">◆ &nbsp;SIGINT CODENAME AUTHORITY — SIMULATED&nbsp; ◆</p>
+    <h1>CODENAME<br><span class="accent">GENERATOR</span></h1>
+    <p class="lede">NSA-style names for secret programs, operations, devices, personas, projects and facilities — built from the same raw material: myth, minerals, animals, Greek letters and things that hum in the dark.</p>
+    <p class="kbd-hint">Press <kbd>G</kbd> generate &nbsp;·&nbsp; <kbd>B</kbd> batch &nbsp;·&nbsp; <kbd>C</kbd> copy &nbsp;·&nbsp; <kbd>Space</kbd> generate</p>
+  </div>
+  <div class="radar-wrap" aria-hidden="true">
+    <canvas id="radar"></canvas>
+    <p class="radar-label">● LIVE SWEEP — SECTOR 7</p>
   </div>
 </header>
 
-<main id="top" class="wrap">
-
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow"><span class="tick"></span> SIGINT NOMENCLATURE LAB &nbsp;·&nbsp; SIMULATED DOSSIER DESK</p>
-    <h1 id="hero-title">Names that sound<br>like they were<br><span class="amber">redacted.</span></h1>
-    <p class="lede">
-      A fictional generator that mashes up the naming habits visible in the
-      <em>public record</em> — Snowden-era reporting, Guardian / Washington Post
-      disclosures, and the 2017 Vault&nbsp;7 leak — things like
-      <strong>MUSCULAR</strong>, <strong>TEMPORA</strong>, <strong>XKEYSCORE</strong>
-      and <strong>PINWALE</strong>. Every name it makes up is invented on the spot.
-    </p>
-    <div class="hero-meta">
-      <div><strong id="stat-themes">—</strong><span>themes</span></div>
-      <div><strong id="stat-patterns">—</strong><span>pattern families</span></div>
-      <div><strong id="stat-banks">—</strong><span>word-bank entries</span></div>
-      <div><strong>100%</strong><span>fictional output</span></div>
+<main>
+  <!-- Main dossier -->
+  <section class="panel dossier" aria-live="polite">
+    <div class="panel-head">
+      <h2>ACTIVE CODENAME</h2>
+      <span class="stamp ts" id="stamp">TOP SECRET // SCI</span>
     </div>
-    <p class="hero-warning">⚠ If a generated name ever matches a real program, that’s a coincidence —
-      treat it as fictional unless you can verify it from a primary public source.</p>
-  </section>
+    <h3 class="codename" id="codename">—</h3>
 
-  <!-- GENERATOR -->
-  <section id="generator" class="generator" aria-labelledby="gen-title">
-    <div class="section-head">
-      <h2 id="gen-title">01 / GENERATE</h2>
-      <p class="section-note">Press <kbd>G</kbd> or hit the button. Same seed + theme + pattern = same name.</p>
-    </div>
-
-    <div class="gen-grid">
-      <!-- CONTROLS -->
-      <form class="controls card" id="controls" aria-label="Generator controls">
-        <fieldset>
-          <legend>Theme</legend>
-          <div class="theme-list" id="theme-list" role="radiogroup" aria-label="Theme"></div>
-          <p class="control-desc" id="theme-desc"></p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Pattern family</legend>
-          <div class="seg" id="pattern-seg" role="radiogroup" aria-label="Pattern family"></div>
-        </fieldset>
-
-        <div class="seed-row">
-          <label for="seed-input">Seed <span class="muted">(optional)</span></label>
-          <div class="seed-controls">
-            <input id="seed-input" type="text" inputmode="text" autocomplete="off" spellcheck="false"
-                   placeholder="e.g. 7F3A-2210, or leave blank for random" aria-describedby="seed-help">
-            <button type="button" class="btn btn-ghost" id="dice-btn" title="Random seed">⚄</button>
-          </div>
-          <p id="seed-help" class="control-desc">A seed makes the result reproducible.</p>
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="btn btn-primary" id="generate-btn">GENERATE ▸</button>
-          <button type="button" class="btn btn-secondary" id="batch-btn">BATCH × 6</button>
-          <button type="button" class="btn btn-ghost" id="copy-btn">COPY</button>
-          <button type="button" class="btn btn-ghost" id="redact-btn" aria-pressed="false">REDACT</button>
-        </div>
-        <p class="control-desc" id="copy-status" aria-live="polite"></p>
-      </form>
-
-      <!-- DOSSIER OUTPUT -->
-      <article class="dossier card" aria-labelledby="codename-output" aria-live="polite">
-        <div class="dossier-head">
-          <span class="file-stamp" id="file-stamp">FILE // —</span>
-          <span class="stamp stamp-fictional">FICTIONAL</span>
-          <span class="status-chip" id="status-chip">STATUS: —</span>
-        </div>
-
-        <p class="dossier-label">CODENAME</p>
-        <h3 id="codename-output" class="codename glitch" tabindex="-1">PRESS GENERATE</h3>
-        <p class="pronounce" id="pronounce"></p>
-
-        <div class="chips" id="chips"></div>
-
-        <div class="etymology">
-          <h4>▸ BREAKDOWN</h4>
-          <ul id="etymology-list"><li class="muted">Awaiting first generation…</li></ul>
-        </div>
-
-        <div class="dossier-desc">
-          <h4>▸ DOSSIER SUMMARY <span class="muted">(invented, not real)</span></h4>
-          <p id="dossier-text" class="redactable">No dossier yet. Generate a codename and the Forge will invent a plausible-sounding — but entirely fictional — backstory for it.</p>
-        </div>
-
-        <dl class="meta-grid">
-          <div><dt>DESIGNATION</dt><dd id="meta-designation">—</dd></div>
-          <div><dt>COMPARTMENT*</dt><dd id="meta-compartment">—</dd></div>
-          <div><dt>SEED</dt><dd id="meta-seed">—</dd></div>
-          <div><dt>GENERATED</dt><dd id="meta-time">—</dd></div>
-        </dl>
-        <p class="footnote">* “Compartment” is simulated flavour text, not a real classification marking.</p>
-      </article>
-    </div>
-
-    <!-- BATCH -->
-    <div id="batch-wrap" class="batch-wrap" hidden>
-      <div class="section-head batch-head">
-        <h3>BATCH DOSSIER</h3>
-        <button type="button" class="btn btn-ghost btn-sm" id="copy-batch-btn">COPY ALL</button>
-      </div>
-      <div class="batch-grid" id="batch-grid"></div>
-    </div>
-
-    <!-- HISTORY -->
-    <div class="history card">
-      <div class="history-head">
-        <h3>▸ RECENTLY FORGED</h3>
-        <button type="button" class="btn btn-ghost btn-sm" id="clear-history">CLEAR</button>
-      </div>
-      <ol id="history-list" class="history-list">
-        <li class="muted">Nothing forged yet in this session.</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- PATTERNS -->
-  <section id="patterns" aria-labelledby="patterns-title">
-    <div class="section-head">
-      <h2 id="patterns-title">02 / HOW THE REAL ONES SOUND</h2>
-      <p class="section-note">Five habits that show up again and again in publicly reported names. The generator recombines <em>habits</em>, not documents.</p>
-    </div>
-    <div class="pattern-grid" id="pattern-grid"><!-- rendered by JS from PATTERNS --></div>
-  </section>
-
-  <!-- PUBLIC RECORD -->
-  <section id="public-record" aria-labelledby="record-title">
-    <div class="section-head">
-      <h2 id="record-title">03 / PUBLIC RECORD — FOR CONTRAST</h2>
-      <p class="section-note">A short, well-reported sample. These are <strong>real, publicly reported</strong> names — the generator deliberately avoids reproducing them.</p>
-    </div>
-    <div class="table-wrap card">
-      <table>
-        <caption class="sr-only">Publicly reported codenames</caption>
-        <thead>
-          <tr><th scope="col">Codename</th><th scope="col">Reported</th><th scope="col">Kind</th><th scope="col">What public reporting said</th></tr>
-        </thead>
-        <tbody id="record-body"><!-- rendered by JS --></tbody>
-      </table>
-    </div>
-    <p class="footnote">
-      Sources for this sample: the 2013 Guardian / Washington Post reporting on documents disclosed by Edward Snowden,
-      and the 2017 WikiLeaks “Vault 7” release. Descriptions are paraphrased and kept deliberately general.
-      This list is illustrative, not exhaustive, and is not an endorsement of any of these programs.
-    </p>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="about card" aria-labelledby="about-title">
-    <h2 id="about-title">04 / ABOUT THIS TOOL</h2>
-    <div class="about-grid">
+    <dl class="meta-grid">
+      <div><dt>Type</dt><dd id="meta-type">—</dd></div>
+      <div><dt>Domain</dt><dd id="meta-domain">—</dd></div>
+      <div><dt>Active</dt><dd id="meta-year">—</dd></div>
+      <div><dt>Status</dt><dd id="meta-status">—</dd></div>
+      <div><dt>Seed</dt><dd id="meta-seed">—</dd></div>
       <div>
-        <h3>Why it exists</h3>
-        <p>Leaked codenames are a strange little dialect: Latin abstractions, animals with technology bolted on,
-        mythic pairs, and the occasional <code>X</code>-prefix. This page is a parody / study of that dialect —
-        a toy for writers, game designers, tabletop GMs and the terminal-curious.</p>
-        <h3>What it is not</h3>
-        <p>Not affiliated with the NSA, any intelligence agency, or any leak. It contains no classified,
-        stolen or non-public material, and it cannot tell you whether a real program exists. If you need
-        real information, use primary reporting and archives.</p>
+        <dt>Threat level</dt>
+        <dd class="threat"><span class="threat-bar"><span id="threat-fill"></span></span> <span id="threat-label">—</span></dd>
       </div>
-      <div>
-        <h3>How to use it well</h3>
-        <ul>
-          <li><strong>Pick a theme</strong> — TAO-style animal/tech mashups feel different from Latin collection abstractions.</li>
-          <li><strong>Lock a seed</strong> to share a reproducible name with friends, or leave it blank to roll.</li>
-          <li><strong>Batch × 6</strong> when you need a whole slate of fictional programs for a story or game.</li>
-          <li><strong>REDACT</strong> the dossier for screenshots — it only hides text on this page.</li>
-        </ul>
-        <h3>Privacy</h3>
-        <p>Everything runs locally in your browser. History is stored only in this browser (localStorage) and
-        can be cleared at any time. No network calls are made.</p>
+    </dl>
+
+    <div id="dossier-body">
+      <h4>FIELD DOSSIER</h4>
+      <p id="dossier-text" class="dossier-text"></p>
+    </div>
+
+    <div class="controls">
+      <div class="pill-row" role="group" aria-label="Codename type">
+        <button class="type-pill active" data-type="ANY">ANY</button>
+        <button class="type-pill" data-type="PROGRAM">PROGRAM</button>
+        <button class="type-pill" data-type="OPERATION">OPERATION</button>
+        <button class="type-pill" data-type="DEVICE">DEVICE</button>
+        <button class="type-pill" data-type="PERSONA">PERSONA</button>
+        <button class="type-pill" data-type="PROJECT">PROJECT</button>
+        <button class="type-pill" data-type="FACILITY">FACILITY</button>
+      </div>
+
+      <div class="form-row">
+        <label>TYPE
+          <select id="type-select">
+            <option value="ANY">Any type</option>
+            <option value="PROGRAM">Program</option>
+            <option value="OPERATION">Operation</option>
+            <option value="DEVICE">Device</option>
+            <option value="PERSONA">Persona</option>
+            <option value="PROJECT">Project</option>
+            <option value="FACILITY">Facility</option>
+          </select>
+        </label>
+        <label>SEED <span class="muted">(blank = random)</span>
+          <span class="seed-wrap">
+            <input id="seed-input" type="text" placeholder="e.g. OP-LANTERN-7" autocomplete="off" spellcheck="false">
+            <button id="random-seed-btn" class="mini" type="button" title="Random seed">🎲</button>
+          </span>
+        </label>
+        <label>QUANTITY <span class="muted">(batch, 1–200)</span>
+          <input id="qty-input" type="number" value="10" min="1" max="200">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="generate-btn" class="btn primary">▶ GENERATE</button>
+        <button id="batch-btn" class="btn">▦ GENERATE BATCH</button>
+        <button id="copy-btn" class="btn">⧉ COPY</button>
+        <button id="fav-btn" class="btn fav-btn">☆ FAVORITE</button>
+      </div>
+      <p class="hint">Same seed + same settings = same sequence. Change the type or quantity to vary a seeded run.</p>
+    </div>
+  </section>
+
+  <!-- Batch -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>BATCH ROSTER</h2>
+      <div class="actions small">
+        <button id="copy-all-btn" class="mini">COPY ALL</button>
+        <button id="download-txt" class="mini">↓ .TXT</button>
+        <button id="download-csv" class="mini">↓ .CSV</button>
+        <button id="download-json" class="mini">↓ .JSON</button>
       </div>
     </div>
+    <div id="batch-grid" class="batch-grid"></div>
+  </section>
+
+  <!-- Stats / favorites / history -->
+  <section class="panels-3">
+    <div class="panel stat-panel">
+      <h2>COUNTERINTELLIGENCE</h2>
+      <div class="stats">
+        <div><span class="stat-num" id="stat-total">0</span><span class="stat-label">Total generated</span></div>
+        <div><span class="stat-num" id="stat-favs">0</span><span class="stat-label">Favorites</span></div>
+        <div><span class="stat-num" id="stat-batch">0</span><span class="stat-label">In current batch</span></div>
+      </div>
+      <p class="muted">Totals persist locally in your browser. Nothing leaves this page.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>★ FAVORITES</h2><button id="clear-favs" class="mini">CLEAR</button></div>
+      <ul id="favorites-list" class="side-list"></ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>RECENT LOG</h2><button id="clear-history" class="mini">CLEAR</button></div>
+      <ul id="history-list" class="side-list"></ul>
+    </div>
+  </section>
+
+  <section class="panel about">
+    <h2>HOW THE NAMES ARE BUILT</h2>
+    <p>Real SIGINT codenames tend to combine a few familiar ingredients: a Greek letter or myth figure, a mineral or metal, an animal, a celestial body, or a two-word phrase that sounds ordinary until you know better — <em>OPERATION</em> followed by a quiet noun, a single word mashed from two, or a bland facility label with a number on the end. This generator recombines large word pools with per-type templates, then writes a fictional dossier around each name. The output is invented on the fly: it does not describe any real program, person, or facility.</p>
+    <p class="muted">Examples of the style (not generated, not real): <code>OPERATION SILENT HARBOR</code> · <code>IRONDUKE</code> · <code>THE RAVEN</code> · <code>SITE LANTERN-7</code> · <code>PROJECT ARES</code></p>
   </section>
 </main>
 
 <footer>
-  <div class="wrap footer-inner">
-    <span>CODE NAME FORGE — a fictional toy. Names are generated, not discovered.</span>
-    <span class="muted">Static site · no build step · works offline from <code>file://</code></span>
-  </div>
+  <p>FICTIONAL CODENAME GENERATOR — UNCLASSIFIED // FOR TRAINING &amp; ENTERTAINMENT ONLY. Not affiliated with, endorsed by, or connected to the National Security Agency or the U.S. government. No classified information is used or implied.</p>
+  <p class="muted">Static site · no server, no tracking, no network requests. Favorites and history live only in your browser's localStorage.</p>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

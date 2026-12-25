@@ -3,261 +3,155 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Signal Archive — a generative study of code names found in the public record. Create fictional names, explore the word bank, and inspect historical examples." />
-    <meta name="theme-color" content="#111713" />
-    <title>Signal Archive — Code Name Generator</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="description" content="A local-first code name generator for operations, projects, and beautifully classified ideas." />
+    <meta name="theme-color" content="#f1f0e9" />
+    <title>Codename — Operation Name Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="noise" aria-hidden="true"></div>
     <div class="page-shell">
-      <div class="topline">
-        <span>OPEN ARCHIVE / GENERATIVE STUDY</span>
-        <span class="topline-right"><i class="status-dot"></i> PUBLIC INFORMATION ONLY</span>
-      </div>
-
       <header class="site-header">
-        <a class="brand" href="#top" aria-label="Signal Archive home">
-          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="17" />
-            <circle cx="20" cy="20" r="10" />
-            <path d="M20 3v34M3 20h34M8.5 8.5l23 23M31.5 8.5l-23 23" />
-            <circle class="brand-core" cx="20" cy="20" r="3" />
-          </svg>
-          <span class="brand-type">SIGNAL<span>/</span>ARCHIVE</span>
+        <a class="brand" href="#top" aria-label="Codename home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M16 9v3m0 8v3M9 16h3m8 0h3" stroke="currentColor" stroke-width="1.5"/></svg>
+          </span>
+          <span class="brand-type">CODENAME<span>OPERATION NAME GENERATOR</span></span>
         </a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#generator">GENERATOR</a>
-          <a href="#record">PUBLIC RECORD</a>
-          <a href="#about">ABOUT</a>
+          <a href="#generator">Generator</a>
+          <a href="#archive">Archive</a>
+          <a href="#about">About</a>
         </nav>
-        <div class="header-meta">
-          <span class="meta-label">LOCAL / OFFLINE</span>
-          <span class="meta-value">NO. 001—∞</span>
-        </div>
+        <div class="local-status"><span class="status-dot"></span> RUNS LOCALLY</div>
       </header>
 
       <main id="top">
         <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-line"></span> A STUDY OF PUBLIC CODE NAMES</div>
-            <h1 id="hero-title">Names from<br />the <span class="accent-word">noise.</span></h1>
-            <p class="hero-description">A fictional generator inspired by the names that surfaced in leaked NSA documents and public reporting. Build something that feels like it was always there.</p>
-            <div class="hero-footnote">
-              <span class="footnote-index">01</span>
-              <span>NO CLASSIFIED MATERIAL.<br />NO OPERATIONAL DETAIL.</span>
-            </div>
+          <div class="hero-heading">
+            <p class="eyebrow"><span>FILE 001</span> / PUBLIC GENERATOR</p>
+            <h1 id="hero-title">Every operation<br />starts with a <em>name.</em></h1>
           </div>
-          <div class="hero-visual" aria-hidden="true">
-            <div class="visual-label">SIGNAL DISTRIBUTION / 001</div>
-            <svg class="signal-map" viewBox="0 0 520 310" role="presentation">
-              <defs>
-                <pattern id="map-grid" width="26" height="26" patternUnits="userSpaceOnUse">
-                  <path d="M26 0H0V26" fill="none" stroke="currentColor" stroke-width="0.7" />
-                </pattern>
-              </defs>
-              <rect width="520" height="310" fill="url(#map-grid)" />
-              <path class="map-contour" d="M-20 224C49 177 71 245 128 192s93-19 133-73 84-48 129-24 74 11 137-43" />
-              <path class="map-contour faint" d="M-20 255C49 208 71 276 128 223s93-19 133-73 84-48 129-24 74 11 137-43" />
-              <path class="map-contour faint" d="M-20 286C49 239 71 307 128 254s93-19 133-73 84-48 129-24 74 11 137-43" />
-              <circle class="map-node" cx="126" cy="192" r="5" />
-              <circle class="map-node" cx="261" cy="119" r="5" />
-              <circle class="map-node" cx="390" cy="95" r="5" />
-              <circle class="map-node" cx="319" cy="225" r="5" />
-              <path class="map-link" d="M126 192L261 119L390 95M126 192L319 225L390 95" />
-              <g class="map-cross"><path d="M251 109h20M261 99v20" /></g>
-              <g class="map-cross"><path d="M380 85h20M390 75v20" /></g>
-              <text x="142" y="181">NODE 01</text>
-              <text x="275" y="108">NODE 02</text>
-              <text x="403" y="84">NODE 03</text>
-            </svg>
-            <div class="visual-bottom">
-              <span>LAT 38.8972 / LON 77.0352</span>
-              <span class="visual-status">SCANNING <i></i></span>
-            </div>
+          <div class="hero-aside">
+            <span class="cross-icon" aria-hidden="true">✳</span>
+            <p>Generate memorable, mission-ready names for your next project, operation, or beautifully classified idea.</p>
+            <span class="hero-note">NO CLASSIFICATION REQUIRED.</span>
           </div>
         </section>
 
-        <section class="generator-section" id="generator" aria-labelledby="generator-title">
-          <div class="section-kicker"><span>02</span> THE GENERATOR</div>
-          <div class="generator-heading">
-            <h2 id="generator-title">Give the silence a name.</h2>
-            <p>One click. A new fictional designation.</p>
+        <section class="generator" id="generator" aria-labelledby="generator-title">
+          <div class="generator-topbar">
+            <div>
+              <span class="tiny-cross" aria-hidden="true">+</span>
+              <h2 id="generator-title">NEW OPERATION</h2>
+            </div>
+            <span class="file-number" id="file-number">GEN–0001</span>
+            <span class="clearance">CLEARANCE: PUBLIC</span>
           </div>
 
-          <div class="generator-layout">
-            <article class="name-console">
-              <div class="console-topline">
-                <span><i class="status-dot"></i> GENERATION CONSOLE</span>
-                <span>SAFE / FICTIONAL</span>
+          <div class="generator-body">
+            <div class="result-panel">
+              <div class="result-meta">
+                <span>GENERATED DESIGNATION</span>
+                <span class="result-id">CN–<span id="result-number">0001</span></span>
               </div>
-              <div class="name-display" id="name-display" aria-live="polite">
-                <div class="name-display-label">GENERATED DESIGNATION</div>
-                <div class="generated-name" id="generated-name">VELVET STATIC</div>
-                <div class="name-underline"><span></span><span></span><span></span></div>
+              <div class="result-wrap">
+                <span class="corner corner-tl" aria-hidden="true"></span>
+                <span class="corner corner-tr" aria-hidden="true"></span>
+                <span class="corner corner-bl" aria-hidden="true"></span>
+                <span class="corner corner-br" aria-hidden="true"></span>
+                <output id="codename" class="codename" aria-live="polite" aria-atomic="true">NORTHSTAR</output>
               </div>
-              <div class="name-metadata">
-                <div><span>PATTERN</span><strong id="name-pattern">TWO WORDS</strong></div>
-                <div><span>SEED</span><strong id="name-seed">7F3A—C9</strong></div>
-                <div><span>STATUS</span><strong class="metadata-accent">ILLUSTRATIVE</strong></div>
+              <div class="result-details">
+                <span id="name-meta">OPERATIONAL / ONE WORD</span>
+                <span class="public-stamp">UNCLASSIFIED<br />BY DESIGN</span>
               </div>
-              <div class="console-actions">
-                <button class="button button-primary" id="generate-button" type="button">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.3 4.3l2.1 2.1M13.6 13.6l2.1 2.1M15.7 4.3l-2.1 2.1M6.4 13.6l-2.1 2.1" /><circle cx="10" cy="10" r="3" /></svg>
-                  GENERATE NAME <span class="key-hint">G</span>
-                </button>
+              <div class="result-actions">
                 <button class="button button-secondary" id="copy-button" type="button">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="1" /><path d="M14 6V3H3v11h3" /></svg>
-                  <span>COPY</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6.5" y="6.5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M13.5 6.5v-2a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-width="1.4"/></svg>
+                  Copy name
                 </button>
                 <button class="button button-secondary" id="save-button" type="button">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h11l3 3v11H3zM6 3v5h8V3M6 17v-5h8v5" /></svg>
-                  <span>SAVE</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3.5h10l2 2v11H4v-13Z" stroke="currentColor" stroke-width="1.4"/><path d="M7 3.5v4h6v-4M7 16.5v-5h6v5" stroke="currentColor" stroke-width="1.4"/></svg>
+                  Save to archive
+                </button>
+                <button class="icon-button" id="download-button" type="button" aria-label="Download name as a text file" title="Download dossier">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m-3-3 3 3 3-3M4 13v3h12v-3" stroke="currentColor" stroke-width="1.4"/></svg>
                 </button>
               </div>
-              <div class="console-message" id="console-message" role="status">READY FOR A NEW DESIGNATION</div>
-            </article>
-
-            <aside class="generator-notes">
-              <div class="notes-header"><span>FIELD NOTES</span><span>↗</span></div>
-              <div class="note-item">
-                <span class="note-number">01</span>
-                <div><strong>Keep it compact.</strong><p>Short, direct, and built to fit in a margin.</p></div>
-              </div>
-              <div class="note-item">
-                <span class="note-number">02</span>
-                <div><strong>Borrow the texture.</strong><p>Compound words, hard consonants, a little uncertainty.</p></div>
-              </div>
-              <div class="note-item">
-                <span class="note-number">03</span>
-                <div><strong>Leave room for imagination.</strong><p>Every result here is invented, not an official name.</p></div>
-              </div>
-              <div class="notes-footer"><span class="tiny-cross">+</span> INSPIRED BY THE PUBLIC RECORD</div>
-            </aside>
-          </div>
-
-          <div class="history-strip" id="history-strip">
-            <div class="history-label"><span>RECENT DESIGNATIONS</span><span id="history-count">00 SAVED</span></div>
-            <div class="history-items" id="history-items">
-              <span class="history-empty">Saved names will appear here.</span>
             </div>
+
+            <div class="controls-panel">
+              <p class="panel-label">OPERATION PARAMETERS</p>
+              <fieldset class="control-group">
+                <legend>NAME STYLE</legend>
+                <div class="style-options">
+                  <label><input type="radio" name="style" value="operational" checked /><span>Operational</span></label>
+                  <label><input type="radio" name="style" value="noir" /><span>Noir</span></label>
+                  <label><input type="radio" name="style" value="abstract" /><span>Abstract</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="control-group">
+                <legend>STRUCTURE</legend>
+                <div class="structure-options">
+                  <label><input type="radio" name="structure" value="single" checked /><span>One word</span></label>
+                  <label><input type="radio" name="structure" value="double" /><span>Two words</span></label>
+                </div>
+              </fieldset>
+              <button class="generate-button" id="generate-button" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z" stroke="currentColor" stroke-width="1.4"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="currentColor"/></svg>
+                Generate new name
+                <span class="key-hint">SPACE</span>
+              </button>
+              <p class="local-note"><span aria-hidden="true">●</span> Generated in your browser. Nothing leaves your device.</p>
+            </div>
+          </div>
+          <div class="generator-footer">
+            <span>OPERATION STATUS: <strong>AWAITING DESIGNATION</strong></span>
+            <div class="barcode" aria-hidden="true"></div>
+            <span>FORM CN–01 / REV. 1.0</span>
           </div>
         </section>
 
-        <section class="record-section" id="record" aria-labelledby="record-title">
-          <div class="section-kicker"><span>03</span> THE PUBLIC RECORD</div>
-          <div class="record-heading">
+        <section class="archive-section" id="archive" aria-labelledby="archive-title">
+          <div class="section-heading">
             <div>
-              <h2 id="record-title">A few names on the record.</h2>
-              <p>High-level references to names widely reported in public coverage.</p>
+              <p class="eyebrow dark"><span>02</span> / YOUR COLLECTION</p>
+              <h2 id="archive-title">The operations <em>archive.</em></h2>
             </div>
-            <div class="record-legend"><span class="legend-dot"></span> DISCLOSED / REPORTED</div>
+            <p>Keep the names that fit. Saved operations stay in this browser.</p>
           </div>
-          <div class="record-grid">
-            <article class="record-card featured-record">
-              <div class="record-card-top"><span>01 / COLLECTION</span><span class="record-mark">↗</span></div>
-              <h3>PRISM</h3>
-              <p>A program name associated with publicly reported collection from internet companies.</p>
-              <div class="record-card-bottom"><span>PUBLIC DOCUMENTS</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>02 / COLLECTION</span><span class="record-mark">↗</span></div>
-              <h3>UPSTREAM</h3>
-              <p>A name reported alongside collection from internet backbone infrastructure.</p>
-              <div class="record-card-bottom"><span>PUBLIC DOCUMENTS</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>03 / ANALYSIS</span><span class="record-mark">↗</span></div>
-              <h3>TURMOIL</h3>
-              <p>A program name reported in coverage of surveillance affecting people in Europe.</p>
-              <div class="record-card-bottom"><span>PUBLIC REPORTING</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>04 / COLLECTION</span><span class="record-mark">↗</span></div>
-              <h3>STATERANGE</h3>
-              <p>A compound name reported in relation to collection involving European countries.</p>
-              <div class="record-card-bottom"><span>PUBLIC REPORTING</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>05 / ANALYSIS</span><span class="record-mark">↗</span></div>
-              <h3>MYSTIC</h3>
-              <p>A name publicly associated with reporting on telephone metadata collection.</p>
-              <div class="record-card-bottom"><span>PUBLIC DOCUMENTS</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>06 / ANALYSIS</span><span class="record-mark">↗</span></div>
-              <h3>QUANTUM</h3>
-              <p>A name reported in public coverage of network exploitation and targeting.</p>
-              <div class="record-card-bottom"><span>PUBLIC REPORTING</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>07 / COLLECTION</span><span class="record-mark">↗</span></div>
-              <h3>BLACKBAG</h3>
-              <p>A compound name reported in relation to collection of data in transit.</p>
-              <div class="record-card-bottom"><span>PUBLIC DOCUMENTS</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>08 / INFRASTRUCTURE</span><span class="record-mark">↗</span></div>
-              <h3>TURBINE</h3>
-              <p>A name reported in coverage of systems supporting large-scale collection.</p>
-              <div class="record-card-bottom"><span>PUBLIC REPORTING</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>09 / ANALYSIS</span><span class="record-mark">↗</span></div>
-              <h3>STORMBREW</h3>
-              <p>A compound name reported in public coverage of network intelligence activity.</p>
-              <div class="record-card-bottom"><span>PUBLIC REPORTING</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>10 / INFRASTRUCTURE</span><span class="record-mark">↗</span></div>
-              <h3>OVERFLOW</h3>
-              <p>A name reported in relation to collection of internet traffic and metadata.</p>
-              <div class="record-card-bottom"><span>PUBLIC DOCUMENTS</span><span>2013</span></div>
-            </article>
-            <article class="record-card">
-              <div class="record-card-top"><span>11 / ANALYSIS</span><span class="record-mark">↗</span></div>
-              <h3>EPICSHEL</h3>
-              <p>A name reported in public coverage of internet data collection.</p>
-              <div class="record-card-bottom"><span>PUBLIC REPORTING</span><span>2013</span></div>
-            </article>
-            <article class="record-card record-note-card">
-              <div class="record-card-top"><span>NOTE / CONTEXT</span><span class="record-mark">+</span></div>
-              <h3>Read the<br />record, not<br />the rumor.</h3>
-              <p>These are high-level, non-operational references. For primary sources and reporting, explore the <a href="https://www.theguardian.com/world/2013/jun/05/nsa-prism-surveillance" target="_blank" rel="noreferrer">Guardian’s Prism coverage</a> and the <a href="https://www.washingtonpost.com/world/national-security/nsa-finds-its-way-into-your-inbox/" target="_blank" rel="noreferrer">Washington Post’s reporting</a>.</p>
-              <div class="record-card-bottom"><span>SOURCES / FURTHER READING</span><span>↗</span></div>
-            </article>
+          <div class="archive-grid" id="archive-grid"></div>
+          <div class="archive-empty" id="archive-empty" hidden>
+            <p>No saved operations yet. Generate a name and select “Save to archive”.</p>
           </div>
-          <p class="record-disclaimer">Publicly disclosed names are included for context only. Descriptions are simplified summaries, not official explanations or operational details.</p>
         </section>
 
         <section class="about-section" id="about" aria-labelledby="about-title">
-          <div class="section-kicker"><span>04</span> THE WORD BANK</div>
-          <div class="about-layout">
-            <div class="about-copy">
-              <h2 id="about-title">Built from<br />a small vocabulary.</h2>
-              <p>The generator combines open word lists into single, compound, and paired names. It uses your browser’s local storage only to remember saved designations.</p>
-              <div class="about-stats">
-                <div><strong id="word-count">31</strong><span>WORDS</span></div>
-                <div><strong>03</strong><span>PATTERNS</span></div>
-                <div><strong>00</strong><span>TRACKERS</span></div>
-              </div>
-            </div>
-            <div class="word-bank">
-              <div class="word-bank-header"><span>OPEN WORD LIST / V.01</span><span>UPPERCASE</span></div>
-              <div class="word-cloud" id="word-cloud" aria-label="Generator word bank"></div>
-              <div class="word-bank-footer"><span>MIX / MATCH / REPEAT</span><span class="tiny-cross">+</span></div>
-            </div>
+          <div class="about-title-wrap">
+            <p class="eyebrow dark"><span>03</span> / HOW IT WORKS</p>
+            <h2 id="about-title">Big ideas.<br /><em>Small names.</em></h2>
+          </div>
+          <div class="steps">
+            <article><span>01</span><h3>Choose a tone</h3><p>Operational, noir, or abstract. Pick the energy your operation deserves.</p></article>
+            <article><span>02</span><h3>Generate</h3><p>Create as many names as you like. Press Space anywhere for a quick roll.</p></article>
+            <article><span>03</span><h3>Make it yours</h3><p>Copy, download, or save your favorite designation to the local archive.</p></article>
           </div>
         </section>
       </main>
 
       <footer class="site-footer">
-        <div class="footer-brand"><span class="footer-symbol">⌁</span> SIGNAL / ARCHIVE</div>
-        <p>A fictional, educational generator inspired by publicly disclosed code names.</p>
-        <div class="footer-right"><span>NO TRACKING</span><span>NO CLASSIFIED MATERIAL</span><a href="#top">BACK TO TOP ↑</a></div>
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span class="brand-type">CODENAME</span>
+        </a>
+        <p>A small name generator for big ideas.</p>
+        <span>NO NETWORK. NO ACCOUNTS. JUST NAMES.</span>
       </footer>
     </div>
-    <script src="script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRYPTONYM · NSA-Style Code Name Generator</title>
+<style>
+  :root {
+    --bg: #05070a;
+    --panel: #0b1016;
+    --ink: #e8f0e6;
+    --dim: #6f8a74;
+    --green: #39ff6a;
+    --amber: #ffb000;
+    --line: #15202b;
+    --red: #ff4b4b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(57,255,106,.08), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "SF Mono", "JetBrains Mono", "Fira Code", Consolas, monospace;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+    letter-spacing: .02em;
+  }
+
+  .scanlines::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.18) 2px 3px);
+    pointer-events: none;
+    z-index: 9;
+    mix-blend-mode: multiply;
+  }
+
+  header {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 13px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: .28em;
+  }
+  .brand b { color: var(--green); }
+  .class-strip {
+    font-size: 11px;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 2px 8px;
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    border-radius: 2px;
+  }
+
+  .classbar {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    background: var(--red);
+    color: #140000;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .4em;
+    padding: 4px 0;
+    text-transform: uppercase;
+    margin-bottom: 26px;
+    border-radius: 2px;
+  }
+
+  main {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .stage {
+    background:
+      linear-gradient(180deg, rgba(57,255,106,.04), transparent),
+      var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 46px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stage::before {
+    content: "CRYPTONYM";
+    position: absolute;
+    top: 10px; left: 14px;
+    font-size: 10px;
+    letter-spacing: .3em;
+    color: var(--dim);
+  }
+  .meta-top {
+    position: absolute;
+    top: 10px; right: 14px;
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--dim);
+  }
+
+  .codename {
+    font-size: clamp(32px, 8vw, 68px);
+    font-weight: 700;
+    color: var(--green);
+    text-shadow: 0 0 18px rgba(57,255,106,.45);
+    line-height: 1.05;
+    word-break: break-word;
+    min-height: 1.1em;
+  }
+  .codename.flip { animation: flick .35s steps(2) 1; }
+  @keyframes flick { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+  .subline {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: .18em;
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .subline span b { color: var(--amber); font-weight: 600; }
+
+  .controls {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  button {
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 12px 22px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background .12s, color .12s, box-shadow .12s;
+  }
+  button:hover { background: var(--green); color: #04120a; box-shadow: 0 0 16px rgba(57,255,106,.4); }
+  button.secondary { color: var(--dim); border-color: var(--line); }
+  button.secondary:hover { background: var(--line); color: var(--ink); box-shadow: none; }
+
+  .options {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .options label { cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .options select {
+    font-family: inherit;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 5px 8px;
+    border-radius: 3px;
+  }
+  input[type="checkbox"] { accent-color: var(--green); }
+
+  .log {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    padding: 16px 18px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .log h2 {
+    font-size: 11px;
+    letter-spacing: .26em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .log ul { list-style: none; }
+  .log li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .log li:last-child { border-bottom: none; }
+  .log li:hover { color: var(--green); }
+  .log .cn { color: var(--amber); font-weight: 600; letter-spacing: .08em; }
+  .log .ts { color: var(--dim); font-size: 11px; white-space: nowrap; }
+  .log .empty { color: var(--dim); font-size: 12px; padding: 6px 0; }
+
+  footer {
+    margin-top: 42px;
+    font-size: 11px;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.7;
+    max-width: 640px;
+  }
+  footer .disclaim { color: #4a5a50; }
+  .copy-flash { color: var(--green) !important; }
+</style>
+</head>
+<body class="scanlines">
+
+  <div class="classbar">// Unclassified // For Demonstration Only //</div>
+
+  <header>
+    <div class="brand"><b>◼</b> Cryptonym&nbsp;Generator <b>v2.6</b></div>
+    <div class="class-strip">Fictional</div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="meta-top" id="serial">SER —</div>
+      <div class="codename" id="codename">PRESS GENERATE</div>
+      <div class="subline">
+        <span>CLASS: <b id="s-class">—</b></span>
+        <span>COMPARTMENT: <b id="s-comp">—</b></span>
+        <span>ORIGIN: <b id="s-org">—</b></span>
+      </div>
+    </section>
+
+    <div class="options">
+      <label>Style
+        <select id="style">
+          <option value="dictionary">Dictionary (ADJ+NOUN)</option>
+          <option value="single">Single word</option>
+          <option value="color">Color program</option>
+          <option value="numeric">Word + numeral</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="spaced"> Spaced words</label>
+      <label><input type="checkbox" id="auto"> Auto-run</label>
+    </div>
+
+    <div class="controls">
+      <button id="gen">⟳ Generate</button>
+      <button id="copy" class="secondary">⧉ Copy</button>
+      <button id="clear" class="secondary">✕ Clear Log</button>
+    </div>
+
+    <section class="log">
+      <h2><span>Dissemination Log</span><span id="count">0 entries</span></h2>
+      <ul id="loglist"><li class="empty">No code names generated this session.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>Generates fictional, randomly assembled cover names in the two-word style
+      popularized by declassified programs. Nothing here references real operations.</div>
+    <div class="disclaim">All output is random. For design demos, games, and placeholder naming only.</div>
+  </footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const ADJ = [
+    "STELLAR","EGOTISTICAL","BOUNDLESS","CRIMSON","IRON","QUIET","HIDDEN","GHOST",
+    "FROZEN","SILENT","AMBER","COBALT","HOLLOW","RADIANT","BROKEN","GOLDEN",
+    "FERROUS","LUCID","ARCTIC","SAVAGE","MUTE","BITTER","GALLANT","OBLIQUE",
+    "PALLID","RESTLESS","SABLE","TACIT","UNSEEN","VELVET","WILTED","ZEALOUS",
+    "ANGRY","BRUTAL","CLEVER","DORMANT","ELDER","FRANTIC","GRIM","HUMBLE"
+  ];
+  const NOUN = [
+    "WIND","GIRAFFE","PROPHET","HARVEST","MAELSTROM","LANTERN","ANVIL","FALCON",
+    "BISON","CIPHER","DYNAMO","EMBER","FORGE","GLACIER","HORNET","JACKAL",
+    "KESTREL","LOTUS","MANTIS","NIMBUS","ORACLE","PYLON","QUARTZ","RAVEN",
+    "SEXTANT","TALON","VORTEX","WIDGEON","XEBEC","YONDER","ZEPHYR","BULWARK",
+    "CASCADE","DELUGE","ECHELON","FATHOM","GAMBIT","HALYARD","IRONWOOD","JUNKET"
+  ];
+  const SINGLE = [
+    "PRISM","BULLRUN","STUXNET","TEMPORA","DISHFIRE","MYSTIC","OPTIC","MARINA",
+    "NUCLEON","FAIRVIEW","BLARNEY","CARBOY","PINWALE","TRAFFICTHIEF","XKEYSCORE",
+    "MAINWAY","OAKSTAR","QUANTUM","FOXACID","TURBINE","TURMOIL","GENIE","HEMLOCK",
+    "CROSSBOW","SHORTSHEET","SKIDROWE","WELLSPRING","SENTRY","PENDULUM","COVENANT"
+  ];
+  const COLOR = ["CRIMSON","INDIGO","OBSIDIAN","SCARLET","VIOLET","COBALT","SABLE","JADE","AMBER","CERULEAN","VERMILION","ONYX"];
+  const COLOR_NOUN = ["SKY","ARCHER","MERIDIAN","LEDGER","CURTAIN","SIGNAL","BEACON","SUMMIT","HORIZON","TIDE"];
+  const COMP = ["NOFORN","ORCON","RELIDO","TK","SI","HCS","GAMMA","DELTA","ECI"];
+  const ORG = ["S2","T3","GCU","FIVE EYES","DIRNSA","OPS-7","Q-GROUP","X-BRANCH","STATION 12"];
+
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const el = id => document.getElementById(id);
+
+  let serial = Math.floor(1000 + Math.random() * 9000);
+  let entries = 0;
+  let autoTimer = null;
+
+  function buildName() {
+    const style = el("style").value;
+    const spaced = el("spaced").checked;
+    const sep = spaced ? " " : "";
+    switch (style) {
+      case "single":  return pick(SINGLE);
+      case "color":   return pick(COLOR) + sep + pick(COLOR_NOUN);
+      case "numeric": return pick(NOUN) + sep + Math.floor(Math.random() * 90 + 10);
+      default:        return pick(ADJ) + sep + pick(NOUN);
+    }
+  }
+
+  function stamp() {
+    const d = new Date();
+    return d.toTimeString().slice(0, 8) + "Z";
+  }
+
+  function generate() {
+    const name = buildName();
+    const cn = el("codename");
+    cn.textContent = name;
+    cn.classList.remove("flip"); void cn.offsetWidth; cn.classList.add("flip");
+
+    serial++;
+    el("serial").textContent = "SER " + serial.toString().padStart(6, "0");
+    el("s-class").textContent = pick(["CONFIDENTIAL","SECRET","TOP SECRET"]);
+    el("s-comp").textContent = pick(COMP);
+    el("s-org").textContent = pick(ORG);
+
+    addLog(name);
+    return name;
+  }
+
+  function addLog(name) {
+    const list = el("loglist");
+    const empty = list.querySelector(".empty");
+    if (empty) empty.remove();
+    const li = document.createElement("li");
+    const cn = document.createElement("span");
+    cn.className = "cn"; cn.textContent = name;
+    const ts = document.createElement("span");
+    ts.className = "ts"; ts.textContent = stamp();
+    li.append(cn, ts);
+    li.title = "Click to copy";
+    li.addEventListener("click", () => copyText(name));
+    list.prepend(li);
+    entries++;
+    el("count").textContent = entries + (entries === 1 ? " entry" : " entries");
+  }
+
+  function copyText(text) {
+    const done = () => flash(el("copy"));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    const t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t); cb && cb();
+  }
+  function flash(btn) {
+    const orig = btn.textContent;
+    btn.textContent = "✓ Copied";
+    btn.classList.add("copy-flash");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copy-flash"); }, 900);
+  }
+
+  el("gen").addEventListener("click", generate);
+  el("copy").addEventListener("click", () => {
+    const n = el("codename").textContent;
+    if (n && n !== "PRESS GENERATE") copyText(n);
+  });
+  el("clear").addEventListener("click", () => {
+    el("loglist").innerHTML = '<li class="empty">No code names generated this session.</li>';
+    entries = 0;
+    el("count").textContent = "0 entries";
+  });
+  el("auto").addEventListener("change", e => {
+    if (e.target.checked) { generate(); autoTimer = setInterval(generate, 2000); }
+    else { clearInterval(autoTimer); autoTimer = null; }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.code === "Space" && e.target.tagName !== "SELECT") { e.preventDefault(); generate(); }
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>

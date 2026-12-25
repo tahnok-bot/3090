@@ -1,161 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CODENAME FORGE — Simulated NSA-Style Code Name Generator</title>
-<meta name="description" content="An invented, simulated code-name generator dressed in the style of NSA-style program names that are in the public record. All names are fictional.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,4 28,26 4,26' fill='none' stroke='%23ffb03a' stroke-width='2.5'/%3E%3Cline x1='16' y1='12' x2='16' y2='22' stroke='%23ffb03a' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NSA-style code name generator — fictional codenames for films, games, and fiction.">
+<title>PROJECT CODENAME — NSA-Style Generator</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="tape" aria-hidden="true">
-  <div class="tape-inner" id="tapeInner">
-    <span>SIMULATED</span><i>//</i><span>FICTITIOUS CODENAMES</span><i>//</i><span>NOT AN OFFICIAL NSA PRODUCT</span><i>//</i><span>INVENTED — NOT A REAL PROGRAM</span><i>//</i>
-    <span>SIMULATED</span><i>//</i><span>FICTITIOUS CODENAMES</span><i>//</i><span>NOT AN OFFICIAL NSA PRODUCT</span><i>//</i><span>INVENTED — NOT A REAL PROGRAM</span><i>//</i>
-  </div>
+<!-- Classification banner (top) -->
+<div class="banner" id="bannerTop" aria-hidden="true">
+  <span id="bannerTopText">TOP SECRET // SCI</span>
 </div>
 
-<header class="site-header">
-  <div class="brand">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <polygon points="16,3 29,27 3,27" fill="none" stroke="currentColor" stroke-width="2.2"/>
-      <line x1="16" y1="11.5" x2="16" y2="22.5" stroke="currentColor" stroke-width="2"/>
-      <line x1="11.5" y1="19" x2="20.5" y2="19" stroke="currentColor" stroke-width="2"/>
-    </svg>
-    <div class="brand-text">
-      <span class="brand-name">CODENAME&nbsp;FORGE</span>
-      <span class="brand-sub">fictional program-name terminal</span>
-    </div>
-  </div>
-  <div class="header-badge">
-    <span class="dot" aria-hidden="true"></span>
-    <span>SIMULATED</span>
-    <span class="badge-sep">/</span>
-    <span class="header-badge-ver">v1.0</span>
-  </div>
-</header>
+<main class="shell">
 
-<main>
-  <section class="hero">
-    <p class="hero-kicker">// INSPIRED BY THE PUBLIC RECORD OF NSA-STYLE PROGRAM NAMES</p>
-    <h1>Invented codenames,<br>built in their own style.</h1>
-    <p class="hero-lede">A simulated terminal that generates fictional code names in the manner of names publicly disclosed from NSA programs — single-word compounds, X-prefixes, two-word phrases, hyphen suffixes — while being completely made up.</p>
-    <div class="hero-stats" aria-label="at a glance">
-      <div class="stat"><strong>30+</strong><span>disclosed names in the record</span></div>
-      <div class="stat"><strong>5</strong><span>naming patterns</span></div>
-      <div class="stat"><strong>100%</strong><span>invented names</span></div>
-    </div>
-  </section>
-
-  <section class="console" aria-label="code name generator">
-    <div class="console-grid">
-
-      <div class="terminal" role="group" aria-label="code name terminal">
-        <i class="corner c-tl" aria-hidden="true"></i><i class="corner c-tr" aria-hidden="true"></i><i class="corner c-bl" aria-hidden="true"></i><i class="corner c-br" aria-hidden="true"></i>
-        <div class="terminal-top">
-          <span class="t-tag">// SIMULATED TERMINAL</span>
-          <span class="t-status"><span class="blip" aria-hidden="true"></span>AWAITING INPUT</span>
-        </div>
-
-        <div class="codename-wrap">
-          <div class="codename-label">GENERATED CODENAME</div>
-          <div class="codename" id="codename" aria-live="polite">———</div>
-          <div class="stamp" aria-hidden="true">SIMULATED</div>
-        </div>
-
-        <div class="match-badge" id="matchBadge" hidden></div>
-
-        <div class="actions">
-          <button class="btn btn-primary" id="generateBtn" type="button">Generate <kbd>G</kbd></button>
-          <button class="btn" id="copyBtn" type="button">Copy</button>
-          <button class="btn" id="batchBtn" type="button">Batch ×10</button>
-        </div>
-
-        <div class="filters" id="filters" role="group" aria-label="naming pattern filter">
-          <span class="filters-label">PATTERN</span>
-          <button class="chip is-active" type="button" data-pattern="auto">AUTO</button>
-          <button class="chip" type="button" data-pattern="compound">COMPOUND</button>
-          <button class="chip" type="button" data-pattern="xprefix">X-PREFIX</button>
-          <button class="chip" type="button" data-pattern="plain">SINGLE-WORD</button>
-          <button class="chip" type="button" data-pattern="twoword">TWO-WORD</button>
-          <button class="chip" type="button" data-pattern="suffixed">SUFFIXED</button>
-        </div>
-
-        <div class="batch" id="batch" aria-label="batch of 10 generated names"></div>
+  <header class="masthead">
+    <div class="masthead-left">
+      <div class="sigil" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="52" height="52">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M24 6 L24 14 M24 34 L24 42 M6 24 L14 24 M34 24 L42 24" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24" cy="24" r="4.5" fill="currentColor"/>
+        </svg>
       </div>
-
-      <aside class="rail">
-        <div class="card">
-          <div class="card-title">REGISTRY</div>
-          <dl class="registry">
-            <div class="reg-row"><dt>SERIAL</dt><dd id="regSerial">—</dd></div>
-            <div class="reg-row"><dt>PATTERN</dt><dd id="regPattern">—</dd></div>
-            <div class="reg-row"><dt>CHARS</dt><dd id="regChars">—</dd></div>
-            <div class="reg-row"><dt>FORMAT</dt><dd id="regFormat">—</dd></div>
-            <div class="reg-row"><dt>STATUS</dt><dd><span class="status-sim">SIMULATED</span></dd></div>
-          </dl>
-        </div>
-
-        <div class="card history-card">
-          <div class="card-title row-between">
-            <span>RECENT LOG</span>
-            <button class="text-btn" id="clearBtn" type="button">CLEAR</button>
-          </div>
-          <ol class="history" id="history" aria-label="recent generated names"></ol>
-          <p class="history-empty" id="historyEmpty">No names yet — press Generate.</p>
-        </div>
-
-        <div class="card about-card">
-          <div class="card-title">ABOUT THE STYLE</div>
-          <ul class="about-list">
-            <li><strong>All-caps compounds</strong> — PRISM, XKEYSCORE, STORMBREW</li>
-            <li><strong>Nature / place roots</strong> — SHAMROCK, BLARNEY, MARINA</li>
-            <li><strong>Two-word phrases</strong> — Main Core, Stellar Wind</li>
-            <li><strong>Hyphen / Roman suffixes</strong> — RAMPART-A, Genoa II</li>
-            <li><strong>X-prefixed tools</strong> — XKEYSCORE</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="record" aria-label="public record">
-    <div class="record-head">
       <div>
-        <p class="hero-kicker">// THE PUBLIC RECORD</p>
-        <h2>Names actually disclosed</h2>
+        <h1 class="masthead-title">PROJECT CODENAME</h1>
+        <p class="masthead-sub">NSA-STYLE CODE NAME GENERATOR // FICTION ONLY</p>
       </div>
-      <p class="record-intro">Names that appeared in press coverage and public documents about NSA programs — cited as public record, not as endorsements. Details vary by source.</p>
+    </div>
+    <div class="masthead-right">
+      <div class="clock" id="clock" aria-live="off">--:--:--</div>
+      <div class="clock-label">ZULU TIME</div>
+    </div>
+  </header>
+
+  <section class="console" aria-label="Generator controls">
+
+    <div class="control-row">
+      <div class="control">
+        <label class="control-label" for="classification">Classification</label>
+        <select id="classification" class="field"></select>
+      </div>
+      <div class="control">
+        <label class="control-label" for="count">Batch size</label>
+        <input id="count" class="field" type="number" min="1" max="20" value="1" inputmode="numeric">
+      </div>
+      <div class="control control-toggle">
+        <label class="toggle-label" for="wrap">
+          <input id="wrap" type="checkbox" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+          Wrap to classification banner
+        </label>
+      </div>
     </div>
 
-    <div class="record-tools">
-      <input class="record-search" id="recordSearch" type="search" placeholder="Search the record…" aria-label="search the public record">
-      <span class="record-count" id="recordCount"></span>
+    <div class="control-row">
+      <div class="control control-wide">
+        <span class="control-label" id="formatLabel">Format</span>
+        <div class="format-grid" role="radiogroup" aria-labelledby="formatLabel" id="formatGrid"></div>
+      </div>
     </div>
 
-    <div class="record-grid" id="recordGrid"></div>
+    <div class="control-row control-row-actions">
+      <button id="generateBtn" class="btn btn-primary" type="button">
+        <span class="btn-icon" aria-hidden="true">▶</span> GENERATE CODE NAME
+      </button>
+      <button id="saveBtn" class="btn btn-ghost" type="button" disabled>SAVE TO RECORDS</button>
+    </div>
+
   </section>
+
+  <section class="output" aria-live="polite" aria-label="Generated code name">
+    <div class="output-frame">
+      <span class="stamp" aria-hidden="true">CLASSIFIED</span>
+      <div class="output-class-line" id="outputClassLine">TOP SECRET // SCI</div>
+      <h2 class="codename" id="codename">— AWAITING GENERATION —</h2>
+      <div class="output-meta" id="outputMeta">
+        <span id="metaFormat">FORMAT: —</span>
+        <span id="metaId">REF: —</span>
+      </div>
+      <div class="output-actions" id="outputActions" hidden>
+        <button id="copyBtn" class="btn btn-small" type="button">COPY</button>
+        <button id="copyAllBtn" class="btn btn-small" type="button" hidden>COPY ALL</button>
+      </div>
+      <div class="output-batch" id="outputBatch" hidden></div>
+    </div>
+  </section>
+
+  <aside class="records" aria-label="Saved records">
+    <div class="records-head">
+      <span class="records-title">SAVED RECORDS</span>
+      <button id="clearRecordsBtn" class="btn btn-small btn-danger" type="button">CLEAR</button>
+    </div>
+    <ol id="recordsList" class="records-list">
+      <li class="records-empty">No records on file. Generate and save a codename.</li>
+    </ol>
+  </aside>
+
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <p class="footer-note">
-      Fictional fan project. All generated names are invented and are not affiliated with, endorsed by, or equivalent to any real program — including those of the United States government. Nothing here is a real clearance, classification, or program.
-    </p>
-    <p class="footer-sources">
-      Style reference: publicly disclosed program names as reported in
-      <a href="https://en.wikipedia.org/wiki/National_Security_Agency" rel="noopener">NSA</a> and
-      <a href="https://en.wikipedia.org/wiki/Snowden_disclosures" rel="noopener">Snowden disclosures</a>
-      (publicly available sources).
-    </p>
-  </div>
+<!-- Classification banner (bottom) -->
+<div class="banner banner-bottom" aria-hidden="true">
+  <span id="bannerBottomText">TOP SECRET // SCI</span>
+</div>
+
+<footer class="footnote">
+  <p>Fictional codenames generated for entertainment, fiction, games, and creative writing. This site contains no real classified material.</p>
 </footer>
 
-<script src="app.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

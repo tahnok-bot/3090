@@ -332,6 +332,10 @@ SAMPLES = load_samples()
 PROMPT = (ROOT / "samples" / "prompt.txt").read_text().strip()
 
 
+# Cloud models run on the same prompt for comparison. They have no model page.
+REFERENCE = [{"page": "claude-opus-4.8", "name": "Claude Opus 4.8 (cloud, for reference)"}]
+
+
 def mmss(s):
     return f"{int(round(s)) // 60}:{int(round(s)) % 60:02d}"
 
@@ -344,7 +348,7 @@ def sample_rows(m, prefix, link):
         base = f'{prefix}samples/{r["dir"]}'
         result = f'<a href="{base}/site/{e(r["entry"])}">View</a>' if r["entry"] else "No files"
         run = f" (run {i})" if len(runs) > 1 else ""
-        name = f'<a href="{link}">{e(m["name"])}</a>{run}' if link else f"Run {i}"
+        name = f'<a href="{link}">{e(m["name"])}</a>{run}' if link else e(m["name"]) if m in REFERENCE else f"Run {i}"
         out.append(
             f'        <tr><td>{name}</td><td>{result}</td>'
             f'<td><a href="{base}/transcript.html">Read</a> · <a href="{base}/transcript.jsonl">raw</a></td>'
@@ -363,11 +367,16 @@ def sample_table(first, rows):
     </table></div>"""
 
 
-def sample_note():
+def sample_note(page=None):
+    """Caption under a samples table, plus any notes on the runs in it (one model page's, or all)."""
+    notes = "".join(f'\n    <p class="caption">{e(x["note"])}</p>' for k, v in SAMPLES.items() if page in (None, k) for x in v if x.get("note"))
     r = next(iter(SAMPLES.values()))[0]
     day = datetime.datetime.fromisoformat(r["started"]).astimezone().date()
     return (f'    <p class="caption">Run {day} in <a href="https://github.com/earendil-works/pi">pi</a> {e(r["pi"])} '
-            "with its default tools: internet access, but no search tool. Unedited. Time (min:s) excludes model loading.</p>")
+            "with its default tools: internet access, but no search tool. Unedited. Time (min:s) excludes model loading.</p>" + notes)
+
+
+REFERENCE_NOTE = """    <p class="caption">Opus 4.8 ran as a Claude Code subagent at high effort, not in pi, so its time and tokens aren't directly comparable. It was also told where to put the files. Its transcript leaves out Claude Code's own setup messages.</p>"""
 
 
 def ctx_of(m):
@@ -402,7 +411,7 @@ def section(m, first):
     <h3>Sample</h3>
     <blockquote>{e(PROMPT)}</blockquote>
 {sample_table("Run", sample_rows(m, "../", None))}
-{sample_note()}
+{sample_note(m["page"])}
 """ if first and m["page"] in SAMPLES else ""
 
     h = "h2" if first else "h2 class=\"preset\""
@@ -472,6 +481,7 @@ def index_page():
         if m["page"] in SAMPLES and m["page"] not in seen:
             seen.add(m["page"])
             samples.append(sample_rows(m, "", f'models/{m["page"]}.html'))
+    samples += [sample_rows(m, "", None) for m in REFERENCE if m["page"] in SAMPLES]
     samples = "\n".join(samples)
     t = LLAMA
     body = f"""
@@ -507,6 +517,7 @@ def index_page():
     <blockquote>{e(PROMPT)}</blockquote>
 {sample_table("Model", samples)}
 {sample_note()}
+{REFERENCE_NOTE if any(m["page"] in SAMPLES for m in REFERENCE) else ""}
   </section>
 
   <section id="llama-cpp">

@@ -1,74 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODENAME GENERATOR // SIGNALS DIRECTORATE STYLE</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODENAME GENERATOR // CLASSIFIED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="sheet">
-    <div class="banner top">TOP SECRET // SI // NOFORN // ORCON</div>
+  <div class="scanlines" aria-hidden="true"></div>
 
-    <header class="doc-header">
-      <div class="doc-meta left">
-        <div>ORIGIN: NSA / CENTRAL SECURITY SERVICE</div>
-        <div>PREVIOUS: NONE</div>
-        <div>REASON: GENERATION</div>
-      </div>
-      <h1>SIGINT CODENAME<br>GENERATOR</h1>
-      <div class="doc-meta right">
-        <div>DERIVED FROM: PUBLIC RECORD</div>
-        <div>DECLASSIFY ON: NEVER</div>
-        <div id="serial">SERIAL #000000</div>
-      </div>
+  <div class="page">
+    <header class="header">
+      <div class="stamp stamp-top-right">TOP SECRET // SI // TK</div>
+      <div class="stamp stamp-top-left">NOFORN</div>
+      <p class="eyebrow">DIRECTORATE FOR CODE NAME PRODUCTION</p>
+      <h1 class="title">CODENAME<br />GENERATOR</h1>
+      <p class="subtitle">AUTOMATED OPERATIONAL DESIGNATION SYSTEM</p>
     </header>
 
-    <main>
-      <section class="display-panel">
-        <div class="label">TARGET / OPERATION DESIGNATION</div>
-        <div id="codename" class="codename" aria-live="polite">&mdash;</div>
-        <div id="codename-class" class="codename-class"></div>
-        <div class="display-actions">
-          <button id="generate" class="btn primary">GENERATE</button>
-          <button id="copy" class="btn">COPY</button>
-          <button id="batch" class="btn">BATCH &times;10</button>
+    <main class="terminal">
+      <div class="terminal-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="terminal-title">dcnp-terminal — secure session</span>
+      </div>
+
+      <div class="terminal-body">
+        <p class="line prompt">&gt; INITIALIZING CODENAME PROTOCOL v4.2 ... OK</p>
+        <p class="line">&gt; SOURCE: ADJECTIVE_BAN.DAT + NOUN_BAN.DAT ... LOADED</p>
+
+        <div class="codename-display" id="codename" aria-live="polite">
+          <span class="codename-text" id="codenameText">AWAITING GENERATION</span>
         </div>
-      </section>
 
-      <section class="controls">
-        <div class="label">DESIGNATION PROFILE</div>
-        <div class="profile-grid" id="profiles">
-          <label><input type="radio" name="profile" value="classic" checked> CLASSIC &mdash; ADJECTIVE + NOUN</label>
-          <label><input type="radio" name="profile" value="alliterative"> ALLITERATIVE &mdash; TWIN PREFIX</label>
-          <label><input type="radio" name="profile" value="fauna"> FAUNA &mdash; ANIMAL DESIGNATORS</label>
-          <label><input type="radio" name="profile" value="composite"> COMPOSITE &mdash; XKEYSCORE STYLE</label>
-          <label><input type="radio" name="profile" value="mixed"> MIXED &mdash; ALL PROFILES</label>
+        <div class="meta" id="meta"></div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="generateBtn" type="button">
+            ▸ GENERATE CODENAME
+          </button>
+          <button class="btn" id="copyBtn" type="button" disabled>
+            ⧉ COPY
+          </button>
+          <button class="btn" id="batchBtn" type="button">
+            ≡ BATCH (6)
+          </button>
         </div>
-      </section>
 
-      <section class="batch-panel hidden" id="batch-panel">
-        <div class="label">BATCH ASSIGNMENTS</div>
-        <ol id="batch-list"></ol>
-      </section>
+        <div class="batch-list" id="batchList" hidden></div>
 
-      <section class="history-panel">
-        <div class="label">ASSIGNMENT LOG</div>
-        <ul id="history"></ul>
-        <button id="clear" class="btn small">PURGE LOG</button>
-      </section>
+        <p class="line footer-note">
+          &gt; WARNING: DESIGNATIONS ARE FICTIONAL. ANY RESSEMBLANCE TO CLASSIFIED
+          PROGRAMS IS PURELY ENTERTAINING.
+        </p>
+      </div>
     </main>
 
-    <footer class="doc-footer">
-      <p>FICTIONAL GENERATOR. Word banks are original, modeled on the naming conventions
-      observed in publicly documented signals-intelligence materials (leaked target
-      directories, program designations, and tool names). No real classification.
-      Not affiliated with any government agency.</p>
-      <div class="banner bottom">TOP SECRET // SI // NOFORN // ORCON</div>
+    <footer class="footer">
+      <span>DEMO BUILD</span>
+      <span class="sep">|</span>
+      <span>NO REAL INTELLIGENCE WAS HARMED</span>
+      <span class="sep">|</span>
+      <span id="clock">--:--:--Z</span>
     </footer>
   </div>
-
-  <div id="toast" class="toast hidden">COPIED TO CLIPBOARD</div>
 
   <script src="script.js"></script>
 </body>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODENAME // Unassigned</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="agency">■ NATIONAL SECURITY AGENCY — DIRECTIVE 110-87</span>
+      <span class="stamp">UNCLASSIFIED // TRAINING USE ONLY</span>
+    </div>
+  </header>
+
+  <main class="document">
+    <div class="doc-header">
+      <h1>CODENAME GENERATOR</h1>
+      <p class="doc-sub">Form 17-Q // Random designation of operations, projects, programs &amp; agents</p>
+    </div>
+
+    <section class="result-card" id="resultCard" aria-live="polite">
+      <div class="redaction">
+        <div class="line" id="prefixLine"><span class="stamp-tag">OPERATION</span></div>
+        <div class="codename" id="codename">QUICK LAKE</div>
+        <div class="line" id="suffixLine">Ref: <span id="refcode">NSA-11087-0000</span> &nbsp;·&nbsp; Filed: <span id="fdate">—</span></div>
+      </div>
+      <button id="copyBtn" class="btn ghost" title="Copy to clipboard">COPY</button>
+    </section>
+
+    <section class="controls">
+      <label class="control">
+        <span>TYPE</span>
+        <select id="typeSelect">
+          <option value="operation">OPERATION</option>
+          <option value="project">PROJECT</option>
+          <option value="program">PROGRAMME</option>
+          <option value="mission">MISSION</option>
+          <option value="agent">AGENT</option>
+        </select>
+      </label>
+      <button id="generateBtn" class="btn primary">GENERATE</button>
+      <button id="batchBtn" class="btn">GENERATE ×10</button>
+    </section>
+
+    <section class="batch" id="batchSection" hidden>
+      <h2>GENERATED LIST</h2>
+      <ul id="batchList"></ul>
+    </section>
+
+    <footer class="doc-footer">
+      <p>THIS DOCUMENT IS A PARODY FOR ENTERTAINMENT PURPOSES ONLY. NO ACTUAL CLASSIFIED INFORMATION IS CONTAINED, IMPLIED, OR INTENDED.</p>
+    </footer>
+  </main>
+
+  <script src="generator.js"></script>
+</body>
+</html>

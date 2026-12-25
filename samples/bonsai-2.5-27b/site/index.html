@@ -1,89 +1,443 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NSA // Code Name Generator</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Generate fictional, NSA-style code names. Parody site — not affiliated with the NSA.">
+<title>NSA Code Name Generator — Simulated</title>
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: #0c1119;
+    --panel2: #0f1622;
+    --border: #1d2735;
+    --text: #b8c6d4;
+    --muted: #5c6b7a;
+    --green: #6fe3a5;
+    --amber: #ffbf47;
+    --red: #ff5d5d;
+    --cyan: #59d8ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 50% -100px, rgba(111,227,165,0.05), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 56px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* CRT scanlines + vignette */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.5) 100%);
+  }
+  .wrap { width: 100%; max-width: 760px; position: relative; z-index: 1; }
+
+  /* classification banner */
+  .banner {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 10px 14px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--red);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .banner .note { color: var(--muted); margin-top: 6px; }
+
+  h1 {
+    font-size: clamp(20px, 4vw, 30px);
+    letter-spacing: 0.22em;
+    color: var(--green);
+    text-align: center;
+    text-shadow: 0 0 12px rgba(111,227,165,0.35);
+    margin-bottom: 6px;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    margin-bottom: 26px;
+  }
+
+  /* main card */
+  .card {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--panel2), var(--panel));
+    position: relative;
+    padding: 26px 26px 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed #26313f;
+    pointer-events: none;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-bottom: 18px;
+    padding-right: 110px;
+  }
+  .card-head .txn { color: var(--cyan); }
+
+  .stamp {
+    position: absolute;
+    top: 18px;
+    right: 14px;
+    padding: 4px 10px;
+    border: 2px solid;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    transform: rotate(-8deg);
+    opacity: 0.85;
+    white-space: nowrap;
+  }
+
+  .code-name {
+    font-size: clamp(28px, 6vw, 52px);
+    line-height: 1.1;
+    letter-spacing: 0.14em;
+    color: var(--green);
+    text-align: center;
+    text-shadow: 0 0 14px rgba(111,227,165,0.45);
+    word-break: break-word;
+    min-height: 1.1em;
+  }
+  .code-name.decode { animation: decode 0.35s steps(3); }
+  @keyframes decode {
+    0%   { transform: translateX(0); filter: none; }
+    25%  { transform: translateX(7px); filter: hue-rotate(140deg); }
+    50%  { transform: translateX(-5px); filter: hue-rotate(-100deg); }
+    75%  { transform: translateX(3px); filter: hue-rotate(40deg); }
+    100% { transform: translateX(0); filter: none; }
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    justify-content: center;
+    margin: 18px 0 4px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  .meta b { color: var(--text); font-weight: 600; }
+  .meta .cls { font-weight: 700; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .btn {
+    background: transparent;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    padding: 11px 20px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: rgba(111,227,165,0.12); }
+  .btn:active { background: rgba(111,227,165,0.22); }
+  .btn.ghost { border-color: var(--border); color: var(--muted); }
+  .btn.ghost:hover { border-color: var(--muted); color: var(--text); background: rgba(255,255,255,0.03); }
+  .hint {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+  .hint kbd {
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    color: var(--text);
+    background: var(--panel);
+  }
+
+  /* history */
+  .history {
+    margin-top: 26px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 16px;
+  }
+  .history h2 {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .history h2 span { color: var(--cyan); }
+  .log { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .log li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+  }
+  .log li .idx { color: var(--muted); width: 34px; flex-shrink: 0; }
+  .log li .name { color: var(--green); flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .log li .cls { font-size: 10px; letter-spacing: 0.12em; flex-shrink: 0; }
+  .log li .ser { font-size: 10px; color: var(--muted); flex-shrink: 0; }
+
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 20px 16px 18px; }
+    .card-head { padding-right: 0; }
+    .stamp { top: 10px; right: 10px; font-size: 10px; }
+  }
+</style>
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="frame">
-    <header class="banner">
-      <div class="banner-row">
-        <span class="stamp">TOP SECRET//SCI</span>
-        <span class="title">NSA // CODE NAME GENERATOR</span>
-        <span class="stamp">FOR TRAINING USE ONLY</span>
-      </div>
-      <div class="banner-sub">
-        PATTERN-BASED CODE NAME SYNTHESIZER &mdash; NOT AN ACTUAL NSA PROGRAM
-      </div>
-    </header>
+<div class="wrap">
 
-    <main>
-      <section class="controls" aria-label="Generation controls">
-        <div class="control">
-          <label for="pattern">PATTERN</label>
-          <div class="options" id="patternSelect" role="radiogroup" aria-label="Code name pattern">
-            <button class="opt selected" data-pattern="xkey" role="radio" aria-checked="true">X-KEY</button>
-            <button class="opt" data-pattern="project" role="radio" aria-checked="false">PROJECT</button>
-            <button class="opt" data-pattern="bare" role="radio" aria-checked="false">BARE</button>
-            <button class="opt" data-pattern="random" role="radio" aria-checked="false">RANDOM</button>
-          </div>
-        </div>
-        <div class="control">
-          <label for="suffix">SUFFIX</label>
-          <div class="options" id="suffixSelect" role="radiogroup" aria-label="Suffix option">
-            <button class="opt selected" data-suffix="none" role="radio" aria-checked="true">NONE</button>
-            <button class="opt" data-suffix="num" role="radio" aria-checked="false">1&ndash;9</button>
-            <button class="opt" data-suffix="hex" role="radio" aria-checked="false">A&ndash;F</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="dossier" id="dossier" aria-live="polite">
-        <div class="dossier-head">
-          <span class="dossier-label">ACTIVE OPERATIONS FILE</span>
-          <span class="dossier-id">REF: NSA//GEN/&lt;random&gt;</span>
-        </div>
-
-        <div class="name" id="name">X-KEYLUMBER</div>
-
-        <dl class="fields">
-          <dt>PATTERN</dt><dd id="f-pattern">X-KEY series &mdash; signals interception</dd>
-          <dt>CLASSIFICATION</dt><dd id="f-class">TOP SECRET//SCI</dd>
-          <dt>ORIGIN</dt><dd id="f-office">DSS &mdash; Digital Signal Security</dd>
-          <dt>TASKING</dt><dd id="f-task"></dd>
-          <dt>TASKING DATE</dt><dd id="f-date">01 Jan 1970</dd>
-          <dt>DISTRIBUTION</dt><dd id="f-dist"></dd>
-        </dl>
-
-        <div class="actions">
-          <button class="btn primary" id="btnGen" type="button">GENERATE &nbsp;&larr; [SPACE]</button>
-          <button class="btn" id="btnCopy" type="button">COPY NAME</button>
-          <button class="btn" id="btnDownload" type="button">DOWNLOAD FILE</button>
-        </div>
-      </section>
-
-      <section class="log-section" aria-label="Generation log">
-        <div class="log-head"><span>TRANSMISSION LOG</span><span>LAST 20</span></div>
-        <div class="log" id="log"></div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p>
-        Generated names are random and are not actual NSA, GCHQ, or other intelligence
-        agency programs. Word pools are drawn from naming conventions reported in the
-        public record &mdash; e.g. the X-KEY series (X-KEYCALYPTRO, X-KEYCASSIDY,
-        X-KEYMASTER, X-KEYBURNER, X-KEYGRUM, X-KEYLUMBER, X-KEYSILVER), STING,
-        WARRIOR, BLINK, MOSSY, MISTY, PIRATE, FROG, QUARRY, BIRCH, HONEY, PRISM.
-      </p>
-      <p class="fine">
-        Purely for entertainment. No signals were intercepted in the making of this site.
-      </p>
-    </footer>
+  <div class="banner">
+    <div class="top">
+      <span>// TOP SECRET // NOFORN //</span>
+      <span>// CONTROLLED //</span>
+    </div>
+    <div class="note">SIMULATED TRANSMISSION — NOT AN AUTHENTIC DOCUMENT</div>
   </div>
-  <script src="app.js"></script>
+
+  <h1>NSA CODE NAME GENERATOR</h1>
+  <div class="sub">// UNCLASSIFIED SIMULATION — FOR TRAINING USE ONLY //</div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>DECRYPTED TRANSMISSION</span>
+      <span class="txn" id="txn">TXN 000000</span>
+    </div>
+    <div class="stamp" id="stamp">TOP SECRET</div>
+
+    <div class="code-name" id="codeName">—</div>
+
+    <div class="meta">
+      <div>SERIES: <b id="series">—</b></div>
+      <div>CLASSIFICATION: <b class="cls" id="cls">—</b></div>
+      <div>DATE: <b id="date">—</b></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="genBtn">GENERATE ▸</button>
+      <button class="btn" id="batchBtn">GENERATE ×5</button>
+      <button class="btn ghost" id="copyBtn">COPY NAME</button>
+    </div>
+    <div class="hint">PRESS <kbd>SPACE</kbd> TO GENERATE</div>
+  </div>
+
+  <div class="history">
+    <h2>RECENT DROPS <span id="logCount">[0]</span></h2>
+    <ul class="log" id="log"></ul>
+  </div>
+
+  <footer>
+    PARODY SITE — NOT AFFILIATED WITH THE NSA. ALL CODE NAMES ARE RANDOMLY GENERATED.
+  </footer>
+
+</div>
+
+<script>
+  const NOUNS = [
+    "OCEAN","HARBOR","JEWEL","GARDEN","MINT","NEST","PALACE","PIANO",
+    "QUARRY","RHYME","SOUP","SPOON","STONE","TREE","WATER","WING",
+    "BAKERY","HOLLOW","FORGE","TEMPLE","DUNES","MEADOW","CANYON","SHORE",
+    "VAULT","RELAY","GRID","LATTICE","SHARD","GLASS","WAVE","BEAM","SIGNAL"
+  ];
+
+  const WORDS = [
+    "BOLT","KRAKEN","AEGIS","NOVA","VULCAN","PERIMETER","SENTINEL",
+    "CIPHER","VEIL","PULSE","STATIC","HORIZON","MERIDIAN","ECLIPSE",
+    "TITAN","TANTALUS","HYPERION","PANDORA","TRENCH","ARGUS",
+    "HALCYON","ONYX","ZEPHYR","BARRAGE","SPECTRE","MIRAGE"
+  ];
+
+  const ADJ = [
+    "QUIET","BRIGHT","COLD","WARM","DARK","FAINT","BOLD","HOLLOW",
+    "SOLID","SHARP","WIDE","DEEP","HIGH","OLD","NEW","FADING",
+    "FROZEN","BLIND","HUSHED","WANDERING","FERAL","SLOW"
+  ];
+
+  const BROKEN = [
+    "BAKERY","HARBOR","GARDEN","JEWEL","KID","MINT","NEST","OCEAN",
+    "PALACE","PIANO","QUARRY","RHYME","SOUP","SPOON","STONE","TREE",
+    "WATER","WING"
+  ];
+
+  const SUNS = [
+    "SUNSHINE","SUNSPOT","SUNRISE","SUNSET","SUNFALL","SUNDRIFT","SUNWAKE","SUNLIT"
+  ];
+
+  const CLASSES = [
+    { label: "TOP SECRET", color: "var(--red)" },
+    { label: "SECRET", color: "var(--amber)" },
+    { label: "CONFIDENTIAL", color: "var(--cyan)" },
+    { label: "UNCLASSIFIED // FOR TRAINING USE", color: "var(--green)" }
+  ];
+
+  const FORMATS = [
+    () => [`BROKEN ${rand(BROKEN)}`, "BROKEN"],
+    () => [rand(SUNS), "SUN"],
+    () => [`GHOST ${rand(NOUNS)}`, "GHOST"],
+    () => [`ECHO ${rand(NOUNS)}`, "ECHO"],
+    () => [`OPERATION ${rand(WORDS)}`, "OPERATION"],
+    () => [`PROJECT ${rand(WORDS)}`, "PROJECT"],
+    () => [`${rand(WORDS)}-${100 + Math.floor(Math.random() * 900)}`, "DESIGNATOR"],
+    () => [`${rand(WORDS)}-${String(Math.floor(Math.random() * 1000)).padStart(4, "0")}`, "DESIGNATOR"],
+    () => [`${rand(ADJ)} ${rand(NOUNS)}`, "PAIR"],
+    () => [`${rand(NOUNS)} ${rand(NOUNS)}`, "PAIR"],
+    () => [rand(WORDS), "SINGLE"]
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  let txn = 0;
+  let last = null;
+  let current = null;
+
+  function utcNow() {
+    const d = new Date().toISOString();
+    return d.slice(0, 10) + " " + d.slice(11, 19) + " UTC";
+  }
+
+  function generate(animate = true) {
+    let entry;
+    do {
+      entry = FORMATS[Math.floor(Math.random() * FORMATS.length)]();
+    } while (entry[0] === last?.[0]);
+    last = entry;
+
+    const cls = rand(CLASSES);
+    current = { name: entry[0], series: entry[1], cls };
+
+    txn++;
+    $("txn").textContent = "TXN " + String(txn).padStart(6, "0");
+    $("codeName").textContent = entry[0];
+    $("series").textContent = entry[1];
+    $("cls").textContent = cls.label;
+    $("cls").style.color = cls.color;
+    $("date").textContent = utcNow();
+
+    const stamp = $("stamp");
+    stamp.textContent = cls.label;
+    stamp.style.color = cls.color;
+    stamp.style.borderColor = cls.color;
+
+    if (animate) {
+      const el = $("codeName");
+      el.classList.remove("decode");
+      void el.offsetWidth; // restart animation
+      el.classList.add("decode");
+    }
+
+    // history (newest first, keep 12)
+    const log = $("log");
+    const li = document.createElement("li");
+    const idx = log.children.length + 1;
+    const liName = document.createElement("span");
+    liName.className = "name";
+    liName.textContent = entry[0];
+    const liCls = document.createElement("span");
+    liCls.className = "cls";
+    liCls.textContent = cls.label;
+    liCls.style.color = cls.color;
+    const liSer = document.createElement("span");
+    liSer.className = "ser";
+    liSer.textContent = entry[1];
+    const liIdx = document.createElement("span");
+    liIdx.className = "idx";
+    liIdx.textContent = String(idx).padStart(2, "0");
+    li.append(liIdx, liName, liCls, liSer);
+    log.prepend(li);
+    while (log.children.length > 12) log.removeChild(log.lastChild);
+    $("logCount").textContent = "[" + log.children.length + "]";
+  }
+
+  async function copyName() {
+    if (!current) return;
+    const name = current.name;
+    try {
+      await navigator.clipboard.writeText(name);
+    } catch (e) {
+      // fallback for file:// or insecure contexts
+      const ta = document.createElement("textarea");
+      ta.value = name;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    const btn = $("copyBtn");
+    const original = btn.textContent;
+    btn.textContent = "COPIED ✓";
+    btn.style.borderColor = "var(--green)";
+    btn.style.color = "var(--green)";
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.borderColor = "";
+      btn.style.color = "";
+    }, 1500);
+  }
+
+  $("genBtn").addEventListener("click", () => generate());
+  $("batchBtn").addEventListener("click", () => {
+    for (let i = 0; i < 5; i++) generate(i < 4);
+  });
+  $("copyBtn").addEventListener("click", copyName);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") {
+      const tag = document.activeElement?.tagName;
+      if (["BUTTON", "INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+      e.preventDefault();
+      generate();
+    }
+  });
+
+  generate(); // seed the page on load
+</script>
 </body>
 </html>

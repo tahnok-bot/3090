@@ -1,1 +1,1 @@
-Create a static site that generates NSA style code names. Try to match the style / theme of existing leaked names that are in the public record.
+Create a static site that generates NSA style code names
