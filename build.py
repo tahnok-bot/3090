@@ -30,6 +30,9 @@ LLAMA = {
     "since": "2026-12-24",
 }
 
+# Current best picks, shown first on the home page (MODELS names).
+PICKS = ["Qwen4-35B-A3B", "Muse Glimmer 1.5 30B"]
+
 # Settings shared by every preset ([*] in the presets file).
 GLOBAL_SETTINGS = [("jinja", "true"), ("cache-ram", "8192")]
 
@@ -395,8 +398,21 @@ def index_page():
             f'<td class="num">{ctx_of(m) // 1024}k</td>'
             f'<td class="num">{m["mean_tg"]:.0f}</td>'
             f'<td class="num">{e(m["vram"])}</td><td>{e(m["draft"])}</td></tr>')
+    by_name = {m["name"]: m for m in MODELS}
+    picks = "\n".join(
+        f'      <div class="pick"><a href="models/{by_name[n]["page"]}.html">{e(n)}</a>'
+        f'<span class="big">{by_name[n]["mean_tg"]:.0f}</span> <span class="unit">tokens/s</span>'
+        f'<div class="caption">{ctx_of(by_name[n]) // 1024}k context · {e(by_name[n]["vram"])} VRAM</div></div>'
+        for n in PICKS)
     t = LLAMA
     body = f"""
+  <section id="picks">
+    <h2>Best picks</h2>
+    <div class="picks">
+{picks}
+    </div>
+  </section>
+
   <section id="system">
     <h2>System</h2>
 {dl(SYSTEM)}
