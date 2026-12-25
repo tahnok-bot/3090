@@ -1,0 +1,4 @@
+{"label": "glimmer-vis-20261224", "model": "Muse-Glimmer-1.5-30B", "ctx": 2479, "task": "edit", "rep": 0, "pp_tps": 1515.4, "tg_tps": 172.8, "tg_n": 1024, "draft_n": 1479, "draft_acc": 811, "wall": 7.6, "finish": "length"}
+{"label": "glimmer-vis-20261224", "model": "Muse-Glimmer-1.5-30B", "ctx": 219, "task": "novel", "rep": 0, "pp_tps": 1085.6, "tg_tps": 111.3, "tg_n": 1024, "draft_n": 2352, "draft_acc": 686, "wall": 9.5, "finish": "length"}
+{"label": "glimmer-vis-20261224", "model": "Muse-Glimmer-1.5-30B", "ctx": 53106, "task": "edit", "rep": 0, "pp_tps": 1419.7, "tg_tps": 139.4, "tg_n": 1024, "draft_n": 1748, "draft_acc": 773, "wall": 44.8, "finish": "length"}
+{"label": "glimmer-vis-20261224", "model": "Muse-Glimmer-1.5-30B", "ctx": 50846, "task": "novel", "rep": 0, "pp_tps": 1425.5, "tg_tps": 97.0, "tg_n": 1024, "draft_n": 2519, "draft_acc": 663, "wall": 46.5, "finish": "length"}

@@ -1,0 +1,8 @@
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 3346, "task": "edit", "rep": 0, "pp_tps": 1706.6, "tg_tps": 70.7, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 16.5, "finish": "length"}
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 3357, "task": "edit", "rep": 1, "pp_tps": 1712.3, "tg_tps": 70.3, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 16.5, "finish": "length"}
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 83, "task": "novel", "rep": 0, "pp_tps": 482.0, "tg_tps": 72.5, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 14.3, "finish": "length"}
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 94, "task": "novel", "rep": 1, "pp_tps": 525.9, "tg_tps": 72.3, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 14.4, "finish": "length"}
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 36184, "task": "edit", "rep": 0, "pp_tps": 1573.3, "tg_tps": 64.0, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 39.0, "finish": "length"}
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 36195, "task": "edit", "rep": 1, "pp_tps": 1569.1, "tg_tps": 63.7, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 39.3, "finish": "length"}
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 32921, "task": "novel", "rep": 0, "pp_tps": 1574.8, "tg_tps": 63.9, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 37.1, "finish": "length"}
+{"label": "ink-q4", "model": "Ink2Mini-Q4KXL", "ctx": 32932, "task": "novel", "rep": 1, "pp_tps": 1572.6, "tg_tps": 63.9, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 37.5, "finish": "length"}

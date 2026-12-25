@@ -1,0 +1,12 @@
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 2565, "task": "edit", "rep": 0, "pp_tps": 3691.0, "tg_tps": 287.4, "tg_n": 1024, "draft_n": 805, "draft_acc": 754, "wall": 4.3, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 2588, "task": "edit", "rep": 1, "pp_tps": 3750.8, "tg_tps": 294.9, "tg_n": 1024, "draft_n": 786, "draft_acc": 760, "wall": 4.2, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 106, "task": "novel", "rep": 0, "pp_tps": 753.9, "tg_tps": 273.7, "tg_n": 1024, "draft_n": 940, "draft_acc": 709, "wall": 3.9, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 129, "task": "novel", "rep": 1, "pp_tps": 916.6, "tg_tps": 273.2, "tg_n": 1024, "draft_n": 940, "draft_acc": 709, "wall": 3.9, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 28154, "task": "edit", "rep": 0, "pp_tps": 4307.1, "tg_tps": 283.7, "tg_n": 1024, "draft_n": 798, "draft_acc": 756, "wall": 10.2, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 28177, "task": "edit", "rep": 1, "pp_tps": 4331.9, "tg_tps": 283.8, "tg_n": 1024, "draft_n": 800, "draft_acc": 756, "wall": 10.3, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 25695, "task": "novel", "rep": 0, "pp_tps": 4325.0, "tg_tps": 243.8, "tg_n": 1024, "draft_n": 935, "draft_acc": 711, "wall": 10.3, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 25718, "task": "novel", "rep": 1, "pp_tps": 4311.8, "tg_tps": 246.8, "tg_n": 1024, "draft_n": 921, "draft_acc": 715, "wall": 10.3, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 56708, "task": "edit", "rep": 0, "pp_tps": 4203.0, "tg_tps": 273.9, "tg_n": 1024, "draft_n": 799, "draft_acc": 756, "wall": 17.4, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 56731, "task": "edit", "rep": 1, "pp_tps": 3889.1, "tg_tps": 271.2, "tg_n": 1024, "draft_n": 802, "draft_acc": 755, "wall": 18.8, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 54249, "task": "novel", "rep": 0, "pp_tps": 4056.3, "tg_tps": 235.3, "tg_n": 1024, "draft_n": 927, "draft_acc": 713, "wall": 18.1, "finish": "length"}
+{"label": "qwen4-gsq-iq3xxs", "model": "Q4-gsq-iq3xxs", "ctx": 54272, "task": "novel", "rep": 1, "pp_tps": 3936.5, "tg_tps": 249.8, "tg_n": 1024, "draft_n": 871, "draft_acc": 732, "wall": 18.3, "finish": "length"}

@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3090</title>
-  <meta name="description" content="Local LLMs on one RTX 3090: model, speed, llama.cpp build and settings.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Share+Tech+Mono|Ubuntu:300,400,700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -38,72 +37,32 @@
     </dl>
   </section>
 
-  <section id="model">
-    <h2>Model</h2>
-    <dl>
-      <dt>Model</dt>
-      <dd><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a></dd>
-      <dt>GGUF</dt>
-      <dd><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">unsloth/Qwen4-35B-A3B-GGUF</a></dd>
-      <dt>Quantization</dt>
-      <dd><code>UD-IQ4_XS</code></dd>
-    </dl>
-
-    <h3>Files</h3>
+  <section id="models">
+    <h2>Models</h2>
     <table>
-      <thead><tr><th>File</th><th class="num">Size</th><th>Runs on</th><th>SHA-256</th></tr></thead>
+      <thead><tr><th>Model</th><th>Quant</th><th class="num">Context</th><th class="num">TG tok/s</th><th class="num">VRAM</th><th>Draft</th></tr></thead>
       <tbody>
-        <tr><td>Shard 1: weights + MTP head</td><td class="num">20.52 GB</td><td>GPU</td><td class="hash"><code>9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832</code></td></tr>
-        <tr><td>Shard 2: Engram n-gram table</td><td class="num">11.52 GB</td><td>CPU (mmap)</td><td class="hash"><code>419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4</code></td></tr>
-        <tr><td><code>mmproj-F16.gguf</code></td><td class="num">0.90 GB</td><td>CPU</td><td class="hash"><code>3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6</code></td></tr>
+        <tr><td><a href="models/qwen4-35b-a3b.html">Qwen4-35B-A3B</a></td><td><code>UD-IQ4_XS</code></td><td class="num">96k</td><td class="num">291</td><td class="num">22.2–22.7 GB</td><td>MTP</td></tr>
+        <tr><td><a href="models/qwen4-35b-a3b.html#262k-vision">Qwen4-35B-A3B 262k + vision</a></td><td><code>GSQ-RCO IQ3_XXS</code></td><td class="num">256k</td><td class="num">268</td><td class="num">21.8 GB</td><td>MTP</td></tr>
+        <tr><td><a href="models/muse-glimmer-1.5-30b.html">Muse Glimmer 1.5 30B</a></td><td><code>INT4-Q4_K (QAT)</code></td><td class="num">128k</td><td class="num">130</td><td class="num">22.7 GB</td><td>DFlash-2</td></tr>
+        <tr><td><a href="models/qwen3.8-27b.html">Qwen3.8-27B</a></td><td><code>UD-IQ4_XS</code></td><td class="num">96k</td><td class="num">94</td><td class="num">~20.8 GiB</td><td>MTP</td></tr>
+        <tr><td><a href="models/mistral-5-nano.html">Mistral 5 Nano</a></td><td><code>UD-Q2_K_XL</code></td><td class="num">64k</td><td class="num">73</td><td class="num">23.8 GB</td><td>—</td></tr>
+        <tr><td><a href="models/inkling-2-mini.html">Inkling 2 Mini</a></td><td><code>UD-Q4_K_XL</code></td><td class="num">64k</td><td class="num">68</td><td class="num">19.6 GB</td><td>—</td></tr>
+        <tr><td><a href="models/bonsai-2.5-27b.html">Ternary Bonsai 2.5 27B</a></td><td><code>Q2_0 (ternary) + MTP</code></td><td class="num">256k</td><td class="num">63</td><td class="num">21.1 GiB</td><td>MTP</td></tr>
       </tbody>
     </table>
-  </section>
-
-  <section id="speed">
-    <h2>Speed and resources</h2>
-
-    <div class="headline">
-      <span class="big">279</span> <span class="unit">tokens/s</span>
-      <div class="caption">Generation speed, mean of all runs below</div>
-    </div>
-
-    <table>
-      <thead>
-        <tr><th>Task</th><th class="num">Context</th><th class="num">PP tok/s</th><th class="num">TG tok/s</th><th class="num">Draft accepted</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>edit</td><td class="num">2.6k</td><td class="num">3,617</td><td class="num">295.5</td><td class="num">94%</td></tr>
-        <tr><td>edit</td><td class="num">28k</td><td class="num">4,359</td><td class="num">287.0</td><td class="num">94%</td></tr>
-        <tr><td>edit</td><td class="num">57k</td><td class="num">4,317</td><td class="num">282.7</td><td class="num">96%</td></tr>
-        <tr><td>novel</td><td class="num">0.1k</td><td class="num">916</td><td class="num">301.2</td><td class="num">83%</td></tr>
-        <tr><td>novel</td><td class="num">26k</td><td class="num">4,536</td><td class="num">258.5</td><td class="num">79%</td></tr>
-        <tr><td>novel</td><td class="num">54k</td><td class="num">4,397</td><td class="num">247.8</td><td class="num">78%</td></tr>
-      </tbody>
-    </table>
-    <p class="caption">Measured 2026-12-14 on llama.cpp b13171-mix. Mean of 2 runs, 1,024 tokens generated per run.</p>
-
-    <table>
-      <thead><tr><th>Resource</th><th class="num">Used</th><th class="num">Of</th></tr></thead>
-      <tbody>
-        <tr><td>VRAM, llama-server</td><td class="num">22.2–22.7 GB</td><td class="num">24 GiB</td></tr>
-        <tr><td>VRAM, whole GPU (peak)</td><td class="num">23.0 GB</td><td class="num">24 GiB</td></tr>
-        <tr><td>RAM, Engram table</td><td class="num">11.5 GB</td><td class="num">30 GiB</td></tr>
-        <tr><td>Context</td><td class="num">98,304</td><td class="num">tokens</td></tr>
-      </tbody>
-    </table>
-
+    <p class="caption">TG tok/s is the mean generation speed on each model's page. Measurement dates and builds differ; see each page.</p>
   </section>
 
   <section id="llama-cpp">
     <h2>llama.cpp</h2>
     <dl>
       <dt>Running</dt>
-      <dd><a href="https://github.com/unslothai/llama.cpp/releases/tag/b13171-mix-fb9792b">unslothai/llama.cpp b13171-mix-fb9792b</a></dd>
+      <dd><a href="https://github.com/unslothai/llama.cpp/releases/tag/b13656-mix-68a3149">unslothai/llama.cpp b13656-mix-68a3149</a></dd>
       <dt>Upstream</dt>
-      <dd><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13171">ggml-org/llama.cpp b13171</a> (<a href="https://github.com/ggml-org/llama.cpp">repo</a>)</dd>
+      <dd><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13656">ggml-org/llama.cpp b13656</a> (<a href="https://github.com/ggml-org/llama.cpp">repo</a>)</dd>
       <dt>Since</dt>
-      <dd>2026-12-14</dd>
+      <dd>2026-12-24</dd>
       <dt>Built</dt>
       <dd>Locally from the release source tarball, CUDA 12.4, <code>sm_86</code></dd>
       <dt>Mode</dt>
@@ -111,42 +70,11 @@
     </dl>
   </section>
 
-  <section id="settings">
-    <h2>Settings</h2>
-    <table>
-      <thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
-      <tbody>
-        <tr><td><code>n-gpu-layers</code></td><td><code>99</code></td><td>All layers on GPU</td></tr>
-        <tr><td><code>override-tensor</code></td><td><code>per_layer_token_embd=CPU</code></td><td>Engram table in RAM</td></tr>
-        <tr><td><code>no-mmproj-offload</code></td><td><code>true</code></td><td>Vision on CPU, saves VRAM</td></tr>
-        <tr><td><code>ctx-size</code></td><td><code>98304</code></td><td>Largest that fits</td></tr>
-        <tr><td><code>flash-attn</code></td><td><code>on</code></td><td></td></tr>
-        <tr><td><code>cache-type-k</code></td><td><code>q8_0</code></td><td>Half-size KV cache</td></tr>
-        <tr><td><code>cache-type-v</code></td><td><code>q8_0</code></td><td>Half-size KV cache</td></tr>
-        <tr><td><code>cache-ram</code></td><td><code>8192</code></td><td>Prompt cache in RAM, MiB</td></tr>
-        <tr><td><code>parallel</code></td><td><code>1</code></td><td>One user</td></tr>
-        <tr><td><code>batch-size</code></td><td><code>4096</code></td><td></td></tr>
-        <tr><td><code>ubatch-size</code></td><td><code>1024</code></td><td></td></tr>
-        <tr><td><code>spec-type</code></td><td><code>draft-mtp</code></td><td>Use the MTP head</td></tr>
-        <tr><td><code>spec-draft-n-min</code></td><td><code>0</code></td><td></td></tr>
-        <tr><td><code>spec-draft-n-max</code></td><td><code>3</code></td><td>Fastest in testing</td></tr>
-        <tr><td><code>spec-draft-p-min</code></td><td><code>0.0</code></td><td></td></tr>
-        <tr><td><code>temp</code></td><td><code>1.0</code></td><td>Qwen's recommendation</td></tr>
-        <tr><td><code>top-p</code></td><td><code>0.95</code></td><td>Qwen's recommendation</td></tr>
-        <tr><td><code>top-k</code></td><td><code>20</code></td><td>Qwen's recommendation</td></tr>
-        <tr><td><code>min-p</code></td><td><code>0.0</code></td><td>Qwen's recommendation</td></tr>
-        <tr><td><code>presence-penalty</code></td><td><code>0.0</code></td><td></td></tr>
-        <tr><td><code>repeat-penalty</code></td><td><code>1.0</code></td><td>Off</td></tr>
-        <tr><td><code>jinja</code></td><td><code>true</code></td><td>Model's own chat template</td></tr>
-      </tbody>
-    </table>
-  </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrapper">
-    <a href="https://github.com/tahnok-bot/3090">source</a>
+    Updated 2026-12-24 · <a href="https://github.com/tahnok-bot/3090">source</a>
   </div>
 </footer>
 

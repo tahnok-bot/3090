@@ -1,0 +1,12 @@
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 2552, "task": "edit", "rep": 0, "pp_tps": 1348.1, "tg_tps": 112.5, "tg_n": 1024, "draft_n": 803, "draft_acc": 755, "wall": 13.8, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 2575, "task": "edit", "rep": 1, "pp_tps": 1503.5, "tg_tps": 112.5, "tg_n": 1024, "draft_n": 806, "draft_acc": 754, "wall": 10.8, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 94, "task": "novel", "rep": 0, "pp_tps": 525.0, "tg_tps": 103.2, "tg_n": 1024, "draft_n": 896, "draft_acc": 724, "wall": 10.1, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 117, "task": "novel", "rep": 1, "pp_tps": 625.5, "tg_tps": 103.6, "tg_n": 1024, "draft_n": 892, "draft_acc": 725, "wall": 10.1, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 28141, "task": "edit", "rep": 0, "pp_tps": 1391.1, "tg_tps": 97.6, "tg_n": 1024, "draft_n": 801, "draft_acc": 755, "wall": 30.8, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 28164, "task": "edit", "rep": 1, "pp_tps": 1385.9, "tg_tps": 98.5, "tg_n": 1024, "draft_n": 793, "draft_acc": 758, "wall": 30.9, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 25683, "task": "novel", "rep": 0, "pp_tps": 1398.4, "tg_tps": 88.3, "tg_n": 1024, "draft_n": 897, "draft_acc": 723, "wall": 30.3, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 25706, "task": "novel", "rep": 1, "pp_tps": 1385.8, "tg_tps": 89.5, "tg_n": 1024, "draft_n": 886, "draft_acc": 727, "wall": 30.4, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 56695, "task": "edit", "rep": 0, "pp_tps": 1207.0, "tg_tps": 84.4, "tg_n": 1024, "draft_n": 802, "draft_acc": 755, "wall": 59.3, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 56718, "task": "edit", "rep": 1, "pp_tps": 1207.7, "tg_tps": 85.4, "tg_n": 1024, "draft_n": 795, "draft_acc": 758, "wall": 59.3, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 54237, "task": "novel", "rep": 0, "pp_tps": 1220.6, "tg_tps": 77.6, "tg_n": 1024, "draft_n": 884, "draft_acc": 728, "wall": 58.4, "finish": "length"}
+{"label": "pi-Q38-IQ4XS", "model": "Q38-IQ4XS", "ctx": 54260, "task": "novel", "rep": 1, "pp_tps": 1220.0, "tg_tps": 76.2, "tg_n": 1024, "draft_n": 899, "draft_acc": 723, "wall": 58.4, "finish": "length"}

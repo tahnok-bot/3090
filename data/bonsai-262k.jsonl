@@ -1,0 +1,6 @@
+{"label": "bonsai-262k", "model": "Bonsai25-27B-Q2-262k", "ctx": 85101, "task": "edit", "rep": 0, "pp_tps": 1069.7, "tg_tps": 82.6, "tg_n": 1024, "draft_n": 802, "draft_acc": 755, "wall": 92.1, "finish": "length"}
+{"label": "bonsai-262k", "model": "Bonsai25-27B-Q2-262k", "ctx": 82643, "task": "novel", "rep": 0, "pp_tps": 1067.0, "tg_tps": 72.6, "tg_n": 571, "draft_n": 513, "draft_acc": 399, "wall": 86.5, "finish": "stop"}
+{"label": "bonsai-262k", "model": "Bonsai25-27B-Q2-262k", "ctx": 152756, "task": "edit", "rep": 0, "pp_tps": 819.2, "tg_tps": 61.2, "tg_n": 1024, "draft_n": 814, "draft_acc": 751, "wall": 204.5, "finish": "length"}
+{"label": "bonsai-262k", "model": "Bonsai25-27B-Q2-262k", "ctx": 150298, "task": "novel", "rep": 0, "pp_tps": 823.0, "tg_tps": 52.5, "tg_n": 708, "draft_n": 663, "draft_acc": 486, "wall": 198.5, "finish": "stop"}
+{"label": "bonsai-262k", "model": "Bonsai25-27B-Q2-262k", "ctx": 184670, "task": "edit", "rep": 0, "pp_tps": 739.1, "tg_tps": 56.0, "tg_n": 1024, "draft_n": 799, "draft_acc": 756, "wall": 270.3, "finish": "length"}
+{"label": "bonsai-262k", "model": "Bonsai25-27B-Q2-262k", "ctx": 182212, "task": "novel", "rep": 0, "pp_tps": 744.1, "tg_tps": 50.5, "tg_n": 635, "draft_n": 555, "draft_acc": 449, "wall": 259.8, "finish": "stop"}

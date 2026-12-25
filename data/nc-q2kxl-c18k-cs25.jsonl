@@ -1,0 +1,8 @@
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 2352, "task": "edit", "rep": 0, "pp_tps": 231.4, "tg_tps": 67.0, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 25.5, "finish": "length"}
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 2363, "task": "edit", "rep": 1, "pp_tps": 573.8, "tg_tps": 74.7, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 17.8, "finish": "length"}
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 83, "task": "novel", "rep": 0, "pp_tps": 116.7, "tg_tps": 71.3, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 15.1, "finish": "length"}
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 94, "task": "novel", "rep": 1, "pp_tps": 137.3, "tg_tps": 77.1, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 14.0, "finish": "length"}
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 26594, "task": "edit", "rep": 0, "pp_tps": 648.6, "tg_tps": 73.0, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 55.5, "finish": "length"}
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 26605, "task": "edit", "rep": 1, "pp_tps": 715.2, "tg_tps": 74.8, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 51.0, "finish": "length"}
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 24325, "task": "novel", "rep": 0, "pp_tps": 700.7, "tg_tps": 73.8, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 48.7, "finish": "length"}
+{"label": "nc-q2kxl-c18k-cs25", "model": "NC-Q2KXL-c18k-cs25", "ctx": 24336, "task": "novel", "rep": 1, "pp_tps": 701.1, "tg_tps": 75.2, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 48.5, "finish": "length"}
