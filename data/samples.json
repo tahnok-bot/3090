@@ -26,6 +26,19 @@
   "turns": 1
  },
  {
+  "model": "qwen3.8-27b",
+  "dir": "qwen3.8-27b-run2",
+  "entry": "index.html",
+  "wall_s": 266.1,
+  "started": "2026-12-25T02:57:35Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 24016,
+  "input": 13959,
+  "cached": 265082,
+  "turns": 13
+ },
+ {
   "model": "muse-glimmer-1.5-30b",
   "dir": "muse-glimmer-1.5-30b",
   "entry": "index.html",
