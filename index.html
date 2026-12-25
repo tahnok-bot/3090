@@ -68,6 +68,23 @@
     <p class="caption">TG tok/s is the mean generation speed on each model's page. Measurement dates and builds differ; see each page.</p>
   </section>
 
+  <section id="samples">
+    <h2>Samples</h2>
+    <blockquote>Create a static site that generates NSA style code names. Try to match the style / theme of existing leaked names that are in the public record.</blockquote>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th>Result</th><th>Transcript</th><th class="num">Time</th><th class="num">Tokens out</th><th class="num">Tokens in</th><th class="num">Cached</th></tr></thead>
+      <tbody>
+        <tr><td><a href="models/qwen4-35b-a3b.html">Qwen4-35B-A3B</a></td><td><a href="samples/qwen4-35b-a3b/site/index.html">View</a></td><td><a href="samples/qwen4-35b-a3b/transcript.html">Read</a> · <a href="samples/qwen4-35b-a3b/transcript.jsonl">raw</a></td><td class="num">0:54</td><td class="num">11,232</td><td class="num">8,165</td><td class="num">111,830</td></tr>
+        <tr><td><a href="models/muse-glimmer-1.5-30b.html">Muse Glimmer 1.5 30B</a></td><td><a href="samples/muse-glimmer-1.5-30b/site/index.html">View</a></td><td><a href="samples/muse-glimmer-1.5-30b/transcript.html">Read</a> · <a href="samples/muse-glimmer-1.5-30b/transcript.jsonl">raw</a></td><td class="num">3:43</td><td class="num">25,263</td><td class="num">20,953</td><td class="num">162,773</td></tr>
+        <tr><td><a href="models/qwen3.8-27b.html">Qwen3.8-27B</a></td><td>No files</td><td><a href="samples/qwen3.8-27b/transcript.html">Read</a> · <a href="samples/qwen3.8-27b/transcript.jsonl">raw</a></td><td class="num">1:01</td><td class="num">6,871</td><td class="num">1,602</td><td class="num">0</td></tr>
+        <tr><td><a href="models/mistral-5-nano.html">Mistral 5 Nano</a></td><td><a href="samples/mistral-5-nano/site/index.html">View</a></td><td><a href="samples/mistral-5-nano/transcript.html">Read</a> · <a href="samples/mistral-5-nano/transcript.jsonl">raw</a></td><td class="num">7:27</td><td class="num">23,291</td><td class="num">1,894</td><td class="num">188,963</td></tr>
+        <tr><td><a href="models/inkling-2-mini.html">Inkling 2 Mini</a></td><td><a href="samples/inkling-2-mini/site/index.html">View</a></td><td><a href="samples/inkling-2-mini/transcript.html">Read</a> · <a href="samples/inkling-2-mini/transcript.jsonl">raw</a></td><td class="num">20:09</td><td class="num">70,249</td><td class="num">184,049</td><td class="num">2,233,684</td></tr>
+        <tr><td><a href="models/bonsai-2.5-27b.html">Ternary Bonsai 2.5 27B</a></td><td><a href="samples/bonsai-2.5-27b/site/index.html">View</a></td><td><a href="samples/bonsai-2.5-27b/transcript.html">Read</a> · <a href="samples/bonsai-2.5-27b/transcript.jsonl">raw</a></td><td class="num">5:47</td><td class="num">34,550</td><td class="num">24,229</td><td class="num">783,381</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">Run 2026-12-24 in <a href="https://github.com/earendil-works/pi">pi</a> 1.11.0 with its default tools: internet access, but no search tool. Unedited. Time (min:s) excludes model loading.</p>
+  </section>
+
   <section id="llama-cpp">
     <h2>llama.cpp</h2>
     <dl>

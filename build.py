@@ -7,6 +7,7 @@ Each MODELS entry is one llama.cpp preset. Entries with the same "page"
 share a model page (e.g. a second preset of the same model).
 """
 import collections
+import datetime
 import html
 import json
 import pathlib
@@ -319,6 +320,56 @@ def hf(repo):
     return f'<a href="https://huggingface.co/{e(repo)}">{e(repo)}</a>'
 
 
+def load_samples():
+    """data/samples.json, written by add_sample.py: one entry per run, in order."""
+    out = collections.OrderedDict()
+    for r in json.loads((ROOT / "data" / "samples.json").read_text()):
+        out.setdefault(r["model"], []).append(r)
+    return out
+
+
+SAMPLES = load_samples()
+PROMPT = (ROOT / "samples" / "prompt.txt").read_text().strip()
+
+
+def mmss(s):
+    return f"{int(round(s)) // 60}:{int(round(s)) % 60:02d}"
+
+
+def sample_rows(m, prefix, link):
+    """Table rows for a model's runs. link: page to link the model name to, or None on the model's own page."""
+    runs = SAMPLES.get(m["page"], [])
+    out = []
+    for i, r in enumerate(runs, 1):
+        base = f'{prefix}samples/{r["dir"]}'
+        result = f'<a href="{base}/site/{e(r["entry"])}">View</a>' if r["entry"] else "No files"
+        run = f" (run {i})" if len(runs) > 1 else ""
+        name = f'<a href="{link}">{e(m["name"])}</a>{run}' if link else f"Run {i}"
+        out.append(
+            f'        <tr><td>{name}</td><td>{result}</td>'
+            f'<td><a href="{base}/transcript.html">Read</a> · <a href="{base}/transcript.jsonl">raw</a></td>'
+            f'<td class="num">{mmss(r["wall_s"])}</td>'
+            f'<td class="num">{r["output"]:,}</td><td class="num">{r["input"]:,}</td>'
+            f'<td class="num">{r["cached"]:,}</td></tr>')
+    return "\n".join(out)
+
+
+def sample_table(first, rows):
+    return f"""    <div class="scroll"><table>
+      <thead><tr><th>{first}</th><th>Result</th><th>Transcript</th><th class="num">Time</th><th class="num">Tokens out</th><th class="num">Tokens in</th><th class="num">Cached</th></tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table></div>"""
+
+
+def sample_note():
+    r = next(iter(SAMPLES.values()))[0]
+    day = datetime.datetime.fromisoformat(r["started"]).astimezone().date()
+    return (f'    <p class="caption">Run {day} in <a href="https://github.com/earendil-works/pi">pi</a> {e(r["pi"])} '
+            "with its default tools: internet access, but no search tool. Unedited. Time (min:s) excludes model loading.</p>")
+
+
 def ctx_of(m):
     return int(dict(m["settings"])["ctx-size"])
 
@@ -346,6 +397,13 @@ def section(m, first):
     settings = "\n".join(
         f'        <tr><td><code>{e(k)}</code></td><td><code>{e(v)}</code></td><td>{e(why.get(k, ""))}</td></tr>'
         for k, v in m["settings"] + GLOBAL_SETTINGS)
+
+    sample = f"""
+    <h3>Sample</h3>
+    <blockquote>{e(PROMPT)}</blockquote>
+{sample_table("Run", sample_rows(m, "../", None))}
+{sample_note()}
+""" if first and m["page"] in SAMPLES else ""
 
     h = "h2" if first else "h2 class=\"preset\""
     return f"""
@@ -389,7 +447,7 @@ def section(m, first):
 {settings}
       </tbody>
     </table>
-  </section>
+{sample}  </section>
 """
 
 
@@ -409,6 +467,12 @@ def index_page():
         f'<span class="big">{by_name[n]["mean_tg"]:.0f}</span> <span class="unit">tokens/s</span>'
         f'<div class="caption">{ctx_of(by_name[n]) // 1024}k context · {e(by_name[n]["vram"])} VRAM</div></div>'
         for n in PICKS)
+    seen, samples = set(), []
+    for m in MODELS:
+        if m["page"] in SAMPLES and m["page"] not in seen:
+            seen.add(m["page"])
+            samples.append(sample_rows(m, "", f'models/{m["page"]}.html'))
+    samples = "\n".join(samples)
     t = LLAMA
     body = f"""
   <section id="intro">
@@ -436,6 +500,13 @@ def index_page():
       </tbody>
     </table>
     <p class="caption">TG tok/s is the mean generation speed on each model's page. Measurement dates and builds differ; see each page.</p>
+  </section>
+
+  <section id="samples">
+    <h2>Samples</h2>
+    <blockquote>{e(PROMPT)}</blockquote>
+{sample_table("Model", samples)}
+{sample_note()}
   </section>
 
   <section id="llama-cpp">

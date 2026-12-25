@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODENAME GENERATOR // SIGNALS DIRECTORATE STYLE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sheet">
+    <div class="banner top">TOP SECRET // SI // NOFORN // ORCON</div>
+
+    <header class="doc-header">
+      <div class="doc-meta left">
+        <div>ORIGIN: NSA / CENTRAL SECURITY SERVICE</div>
+        <div>PREVIOUS: NONE</div>
+        <div>REASON: GENERATION</div>
+      </div>
+      <h1>SIGINT CODENAME<br>GENERATOR</h1>
+      <div class="doc-meta right">
+        <div>DERIVED FROM: PUBLIC RECORD</div>
+        <div>DECLASSIFY ON: NEVER</div>
+        <div id="serial">SERIAL #000000</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="display-panel">
+        <div class="label">TARGET / OPERATION DESIGNATION</div>
+        <div id="codename" class="codename" aria-live="polite">&mdash;</div>
+        <div id="codename-class" class="codename-class"></div>
+        <div class="display-actions">
+          <button id="generate" class="btn primary">GENERATE</button>
+          <button id="copy" class="btn">COPY</button>
+          <button id="batch" class="btn">BATCH &times;10</button>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="label">DESIGNATION PROFILE</div>
+        <div class="profile-grid" id="profiles">
+          <label><input type="radio" name="profile" value="classic" checked> CLASSIC &mdash; ADJECTIVE + NOUN</label>
+          <label><input type="radio" name="profile" value="alliterative"> ALLITERATIVE &mdash; TWIN PREFIX</label>
+          <label><input type="radio" name="profile" value="fauna"> FAUNA &mdash; ANIMAL DESIGNATORS</label>
+          <label><input type="radio" name="profile" value="composite"> COMPOSITE &mdash; XKEYSCORE STYLE</label>
+          <label><input type="radio" name="profile" value="mixed"> MIXED &mdash; ALL PROFILES</label>
+        </div>
+      </section>
+
+      <section class="batch-panel hidden" id="batch-panel">
+        <div class="label">BATCH ASSIGNMENTS</div>
+        <ol id="batch-list"></ol>
+      </section>
+
+      <section class="history-panel">
+        <div class="label">ASSIGNMENT LOG</div>
+        <ul id="history"></ul>
+        <button id="clear" class="btn small">PURGE LOG</button>
+      </section>
+    </main>
+
+    <footer class="doc-footer">
+      <p>FICTIONAL GENERATOR. Word banks are original, modeled on the naming conventions
+      observed in publicly documented signals-intelligence materials (leaked target
+      directories, program designations, and tool names). No real classification.
+      Not affiliated with any government agency.</p>
+      <div class="banner bottom">TOP SECRET // SI // NOFORN // ORCON</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden">COPIED TO CLIPBOARD</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

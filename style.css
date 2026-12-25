@@ -110,5 +110,7 @@ h2.preset { margin-top: 64px; }
 .pick a { display: block; font-size: 20px; font-weight: 400; margin-bottom: 4px; }
 .pick .big { font-family: "Share Tech Mono", monospace; font-size: 56px; line-height: 1; color: var(--accent); }
 .pick .unit { font-size: 18px; color: var(--muted); }
+blockquote { margin: 12px 0; padding: 4px 16px; border-left: 4px solid var(--accent); }
+.scroll { overflow-x: auto; }
 #intro { margin-top: 24px; }
 #intro .question { font-size: 20px; }

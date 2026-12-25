@@ -1,0 +1,80 @@
+[
+ {
+  "model": "qwen4-35b-a3b",
+  "dir": "qwen4-35b-a3b",
+  "entry": "index.html",
+  "wall_s": 53.6,
+  "started": "2026-12-25T02:17:18Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 11232,
+  "input": 8165,
+  "cached": 111830,
+  "turns": 12
+ },
+ {
+  "model": "qwen3.8-27b",
+  "dir": "qwen3.8-27b",
+  "entry": null,
+  "wall_s": 60.9,
+  "started": "2026-12-25T02:18:22Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 6871,
+  "input": 1602,
+  "cached": 0,
+  "turns": 1
+ },
+ {
+  "model": "muse-glimmer-1.5-30b",
+  "dir": "muse-glimmer-1.5-30b",
+  "entry": "index.html",
+  "wall_s": 223.0,
+  "started": "2026-12-25T02:19:35Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 25263,
+  "input": 20953,
+  "cached": 162773,
+  "turns": 10
+ },
+ {
+  "model": "bonsai-2.5-27b",
+  "dir": "bonsai-2.5-27b",
+  "entry": "index.html",
+  "wall_s": 347.4,
+  "started": "2026-12-25T02:23:25Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 34550,
+  "input": 24229,
+  "cached": 783381,
+  "turns": 28
+ },
+ {
+  "model": "inkling-2-mini",
+  "dir": "inkling-2-mini",
+  "entry": "index.html",
+  "wall_s": 1209.4,
+  "started": "2026-12-25T02:29:23Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 70249,
+  "input": 184049,
+  "cached": 2233684,
+  "turns": 75
+ },
+ {
+  "model": "mistral-5-nano",
+  "dir": "mistral-5-nano",
+  "entry": "index.html",
+  "wall_s": 447.0,
+  "started": "2026-12-25T02:49:40Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 23291,
+  "input": 1894,
+  "cached": 188963,
+  "turns": 11
+ }
+]

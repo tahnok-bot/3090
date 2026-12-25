@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSA // Code Name Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="frame">
+    <header class="banner">
+      <div class="banner-row">
+        <span class="stamp">TOP SECRET//SCI</span>
+        <span class="title">NSA // CODE NAME GENERATOR</span>
+        <span class="stamp">FOR TRAINING USE ONLY</span>
+      </div>
+      <div class="banner-sub">
+        PATTERN-BASED CODE NAME SYNTHESIZER &mdash; NOT AN ACTUAL NSA PROGRAM
+      </div>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Generation controls">
+        <div class="control">
+          <label for="pattern">PATTERN</label>
+          <div class="options" id="patternSelect" role="radiogroup" aria-label="Code name pattern">
+            <button class="opt selected" data-pattern="xkey" role="radio" aria-checked="true">X-KEY</button>
+            <button class="opt" data-pattern="project" role="radio" aria-checked="false">PROJECT</button>
+            <button class="opt" data-pattern="bare" role="radio" aria-checked="false">BARE</button>
+            <button class="opt" data-pattern="random" role="radio" aria-checked="false">RANDOM</button>
+          </div>
+        </div>
+        <div class="control">
+          <label for="suffix">SUFFIX</label>
+          <div class="options" id="suffixSelect" role="radiogroup" aria-label="Suffix option">
+            <button class="opt selected" data-suffix="none" role="radio" aria-checked="true">NONE</button>
+            <button class="opt" data-suffix="num" role="radio" aria-checked="false">1&ndash;9</button>
+            <button class="opt" data-suffix="hex" role="radio" aria-checked="false">A&ndash;F</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dossier" id="dossier" aria-live="polite">
+        <div class="dossier-head">
+          <span class="dossier-label">ACTIVE OPERATIONS FILE</span>
+          <span class="dossier-id">REF: NSA//GEN/&lt;random&gt;</span>
+        </div>
+
+        <div class="name" id="name">X-KEYLUMBER</div>
+
+        <dl class="fields">
+          <dt>PATTERN</dt><dd id="f-pattern">X-KEY series &mdash; signals interception</dd>
+          <dt>CLASSIFICATION</dt><dd id="f-class">TOP SECRET//SCI</dd>
+          <dt>ORIGIN</dt><dd id="f-office">DSS &mdash; Digital Signal Security</dd>
+          <dt>TASKING</dt><dd id="f-task"></dd>
+          <dt>TASKING DATE</dt><dd id="f-date">01 Jan 1970</dd>
+          <dt>DISTRIBUTION</dt><dd id="f-dist"></dd>
+        </dl>
+
+        <div class="actions">
+          <button class="btn primary" id="btnGen" type="button">GENERATE &nbsp;&larr; [SPACE]</button>
+          <button class="btn" id="btnCopy" type="button">COPY NAME</button>
+          <button class="btn" id="btnDownload" type="button">DOWNLOAD FILE</button>
+        </div>
+      </section>
+
+      <section class="log-section" aria-label="Generation log">
+        <div class="log-head"><span>TRANSMISSION LOG</span><span>LAST 20</span></div>
+        <div class="log" id="log"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Generated names are random and are not actual NSA, GCHQ, or other intelligence
+        agency programs. Word pools are drawn from naming conventions reported in the
+        public record &mdash; e.g. the X-KEY series (X-KEYCALYPTRO, X-KEYCASSIDY,
+        X-KEYMASTER, X-KEYBURNER, X-KEYGRUM, X-KEYLUMBER, X-KEYSILVER), STING,
+        WARRIOR, BLINK, MOSSY, MISTY, PIRATE, FROG, QUARRY, BIRCH, HONEY, PRISM.
+      </p>
+      <p class="fine">
+        Purely for entertainment. No signals were intercepted in the making of this site.
+      </p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
