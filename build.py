@@ -30,6 +30,11 @@ LLAMA = {
     "since": "2026-12-24",
 }
 
+# Opening text on the home page (Wesley's words, unedited).
+INTRO = """    <p>This site is intended to serve as a log / reference of my personal experiments running llms locally. A year ago, it was so hard to dig through the models and settings and answer the question:</p>
+    <p class="question"><strong>What's the best model for coding that I can run on my RTX 3090?</strong></p>
+    <p>I'm also trying to build out a gameboy game exclusively with local models. You can see it here: <a href="https://github.com/tahnok-bot/morseboy1">https://github.com/tahnok-bot/morseboy1</a></p>"""
+
 # Current best picks, shown first on the home page (MODELS names).
 PICKS = ["Qwen4-35B-A3B", "Muse Glimmer 1.5 30B"]
 
@@ -406,6 +411,10 @@ def index_page():
         for n in PICKS)
     t = LLAMA
     body = f"""
+  <section id="intro">
+{INTRO}
+  </section>
+
   <section id="picks">
     <h2>Best picks</h2>
     <div class="picks">
