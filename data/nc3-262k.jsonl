@@ -1,0 +1,12 @@
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 2448, "task": "edit", "rep": 0, "pp_tps": 5319.1, "tg_tps": 172.5, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 6.4, "finish": "length"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 2471, "task": "edit", "rep": 1, "pp_tps": 5244.7, "tg_tps": 172.3, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 6.4, "finish": "length"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 96, "task": "novel", "rep": 0, "pp_tps": 994.0, "tg_tps": 173.2, "tg_n": 747, "draft_n": null, "draft_acc": null, "wall": 4.4, "finish": "stop"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 119, "task": "novel", "rep": 1, "pp_tps": 1186.5, "tg_tps": 173.0, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 6.0, "finish": "length"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 27682, "task": "edit", "rep": 0, "pp_tps": 5818.9, "tg_tps": 164.6, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 11.0, "finish": "length"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 27705, "task": "edit", "rep": 1, "pp_tps": 5817.9, "tg_tps": 164.9, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 11.0, "finish": "length"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 25330, "task": "novel", "rep": 0, "pp_tps": 5896.1, "tg_tps": 166.2, "tg_n": 820, "draft_n": null, "draft_acc": null, "wall": 9.3, "finish": "stop"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 25353, "task": "novel", "rep": 1, "pp_tps": 5891.8, "tg_tps": 165.8, "tg_n": 943, "draft_n": null, "draft_acc": null, "wall": 10.0, "finish": "stop"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 55962, "task": "edit", "rep": 0, "pp_tps": 5181.6, "tg_tps": 158.6, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 17.3, "finish": "length"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 55985, "task": "edit", "rep": 1, "pp_tps": 5154.8, "tg_tps": 158.3, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 17.4, "finish": "length"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 53610, "task": "novel", "rep": 0, "pp_tps": 5194.6, "tg_tps": 158.4, "tg_n": 585, "draft_n": null, "draft_acc": null, "wall": 14.1, "finish": "stop"}
+{"label": "nc3-262k", "model": "NC3-262k", "ctx": 53633, "task": "novel", "rep": 1, "pp_tps": 5184.6, "tg_tps": 158.2, "tg_n": 1024, "draft_n": null, "draft_acc": null, "wall": 16.9, "finish": "length"}

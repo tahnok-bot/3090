@@ -63,7 +63,7 @@
   "input": 20409,
   "cached": 430344,
   "turns": 22,
-  "note": "Inkling 2 Mini was stopped at the 45-minute limit. Its site was finished after about 5½ minutes, but a test script it wrote never exited."
+  "note": "Inkling 2 Mini was stopped at the 45-minute limit. Its site was finished after about 5\u00bd minutes, but a test script it wrote never exited."
  },
  {
   "model": "mistral-5-nano",
@@ -89,5 +89,18 @@
   "input": 32521,
   "cached": 53435,
   "turns": 2
+ },
+ {
+  "model": "nemotron-cascade-3-30b",
+  "dir": "nemotron-cascade-3-30b",
+  "entry": "index.html",
+  "wall_s": 1488.7,
+  "started": "2026-12-26T02:27:31Z",
+  "pi": "1.11.0",
+  "rc": 0,
+  "output": 174097,
+  "input": 91298,
+  "cached": 17106666,
+  "turns": 134
  }
 ]

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nemotron Cascade 3 30B · 3090</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Share+Tech+Mono|Ubuntu:300,400,700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="../">3090</a>
+  </div>
+</header>
+
+<main class="wrapper">
+
+  <section id="model">
+    <h2>Nemotron Cascade 3 30B</h2>
+    <dl>
+      <dt>Model</dt>
+      <dd><a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B">nvidia/Nemotron-Labs-Cascade-3-30B-A3B</a></dd>
+      <dt>GGUF</dt>
+      <dd><a href="https://huggingface.co/Xylolabs/Nemotron-Labs-Cascade-3-30B-A3B-GGUF">Xylolabs/Nemotron-Labs-Cascade-3-30B-A3B-GGUF</a></dd>
+      <dt>Quantization</dt>
+      <dd><code>Q4_1</code></dd>
+    </dl>
+
+    <h3>Files</h3>
+    <table>
+      <thead><tr><th>File</th><th class="num">Size</th><th>Runs on</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        <tr><td>Nemotron-Labs-Cascade-3-30B-A3B-Q4_1.gguf</td><td class="num">19.90 GB</td><td>GPU</td><td class="hash"><code>e35cc7bddac9a4fd500baa1735b0973662da8593c02f9611c8635b2a52294733</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Speed and resources</h3>
+    <div class="headline">
+      <span class="big">166</span> <span class="unit">tokens/s</span>
+      <div class="caption">Generation speed, mean of all runs below</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Task</th><th class="num">Context</th><th class="num">PP tok/s</th><th class="num">TG tok/s</th><th class="num">Draft accepted</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>edit</td><td class="num">2.5k</td><td class="num">5,282</td><td class="num">172.4</td><td class="num">—</td></tr>
+        <tr><td>edit</td><td class="num">28k</td><td class="num">5,818</td><td class="num">164.8</td><td class="num">—</td></tr>
+        <tr><td>edit</td><td class="num">56k</td><td class="num">5,168</td><td class="num">158.4</td><td class="num">—</td></tr>
+        <tr><td>novel</td><td class="num">0.1k</td><td class="num">1,090</td><td class="num">173.1</td><td class="num">—</td></tr>
+        <tr><td>novel</td><td class="num">25k</td><td class="num">5,894</td><td class="num">166.0</td><td class="num">—</td></tr>
+        <tr><td>novel</td><td class="num">54k</td><td class="num">5,190</td><td class="num">158.3</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+    <p class="caption">Measured 2026-12-24 on llama.cpp b13656-mix-68a3149. Mean of 2 runs, up to 1,024 tokens generated per run.</p>
+    <table>
+      <thead><tr><th>Resource</th><th class="num">Used</th><th class="num">Of</th></tr></thead>
+      <tbody>
+        <tr><td>VRAM, whole GPU</td><td class="num">21.4 GiB</td><td class="num">24 GiB</td></tr>
+        <tr><td>Context</td><td class="num">262,144</td><td class="num">tokens</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Settings</h3>
+    <table>
+      <thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><code>n-gpu-layers</code></td><td><code>99</code></td><td>All layers on GPU</td></tr>
+        <tr><td><code>ctx-size</code></td><td><code>262144</code></td><td></td></tr>
+        <tr><td><code>flash-attn</code></td><td><code>on</code></td><td></td></tr>
+        <tr><td><code>cache-type-k</code></td><td><code>q8_0</code></td><td>Half-size KV cache</td></tr>
+        <tr><td><code>cache-type-v</code></td><td><code>q8_0</code></td><td>Half-size KV cache</td></tr>
+        <tr><td><code>parallel</code></td><td><code>1</code></td><td>One user</td></tr>
+        <tr><td><code>batch-size</code></td><td><code>4096</code></td><td></td></tr>
+        <tr><td><code>ubatch-size</code></td><td><code>1024</code></td><td></td></tr>
+        <tr><td><code>temp</code></td><td><code>1.0</code></td><td>Model card</td></tr>
+        <tr><td><code>top-p</code></td><td><code>0.95</code></td><td>Model card</td></tr>
+        <tr><td><code>top-k</code></td><td><code>0</code></td><td>Model card</td></tr>
+        <tr><td><code>min-p</code></td><td><code>0.0</code></td><td></td></tr>
+        <tr><td><code>jinja</code></td><td><code>true</code></td><td>Model&#x27;s own chat template</td></tr>
+        <tr><td><code>cache-ram</code></td><td><code>8192</code></td><td>Prompt cache in RAM, MiB</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Sample</h3>
+    <blockquote>Create a static site that generates NSA style code names</blockquote>
+    <div class="scroll"><table>
+      <thead><tr><th>Run</th><th>Result</th><th>Transcript</th><th class="num">Time</th><th class="num">Tokens out</th><th class="num">Tokens in</th><th class="num">Cached</th></tr></thead>
+      <tbody>
+        <tr><td>Run 1</td><td><a href="../samples/nemotron-cascade-3-30b/site/index.html">View</a></td><td><a href="../samples/nemotron-cascade-3-30b/transcript.html">Read</a> · <a href="../samples/nemotron-cascade-3-30b/transcript.jsonl">raw</a></td><td class="num">24:49</td><td class="num">174,097</td><td class="num">91,298</td><td class="num">17,106,666</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">Run 2026-12-25 in <a href="https://github.com/earendil-works/pi">pi</a> 1.11.0 with its default tools: internet access, but no search tool. Unedited. Time (min:s) excludes model loading.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    Updated 2026-12-25 · <a href="https://github.com/tahnok-bot/3090">source</a>
+  </div>
+</footer>
+
+</body>
+</html>

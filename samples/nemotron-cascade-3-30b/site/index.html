@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NULL SECTOR — Fictional Operation Codenames</title>
+  <meta name="description" content="A browser-native generator for fictional NSA-style project and operation codenames. Every name is generated locally, on your device.">
+  <meta name="theme-color" content="#f1eee5" id="themeColor">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("nullsector:theme");
+        var theme = stored === "dark" || stored === "light"
+          ? stored
+          : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#generator">Skip to generator</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="NULL SECTOR home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M24 2v10M24 36v10M2 24h10M36 24h10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M24 13l6 11h-12z" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">NULL<span class="brand-slash">/</span>SECTOR</span>
+    </a>
+
+    <p class="header-meta" aria-hidden="true">
+      <span>Unsanctioned</span>
+      <span class="header-slash">/</span>
+      <span>Designation generator</span>
+    </p>
+
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 15.5A8.5 8.5 0 1 1 8.5 4 7 7 0 0 0 20 15.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Independent · offline-capable · unauthorized</p>
+        <h1 id="pageTitle">Give every project a name no one will <em>guess</em>.</h1>
+      </div>
+
+      <div class="hero-side">
+        <p class="lede">A browser-native code name generator in the spirit of classified NSA project names. Pull a callsign from a local list, choose a format, and leave the evidence in your head.</p>
+        <dl class="hero-facts">
+          <div><dt>Call signs</dt><dd data-call-sign-count>2,232</dd></div>
+          <div><dt>Formats</dt><dd>6</dd></div>
+          <div><dt>Servers</dt><dd>0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="generator" class="generator-section" aria-label="Codename generator" tabindex="-1">
+      <article class="designation-card">
+        <div class="card-head">
+          <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live designation</span>
+          <span class="fictional-tag">Fictional output</span>
+        </div>
+
+        <h2 class="call-sign" id="generatedName" aria-live="polite" aria-atomic="true">
+          <span class="format-word" id="formatWord">Project</span>
+          <span class="call-sign-main" id="callSignWords">Muted Meridian</span>
+        </h2>
+
+        <dl class="meta-list">
+          <div><dt>Designation</dt><dd id="designation">PROJ-4829-K</dd></div>
+          <div><dt>Status</dt><dd>Provisional</dd></div>
+          <div><dt>Origin</dt><dd>Local archive</dd></div>
+        </dl>
+
+        <div class="actions" role="group" aria-label="Designation actions">
+          <button id="generateBtn" class="btn btn-primary" type="button" aria-keyshortcuts="R">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 1-2.3-5.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-label">Generate another</span>
+            <kbd class="keycap" aria-hidden="true">R</kbd>
+          </button>
+
+          <button id="copyBtn" class="btn btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span class="btn-label">Copy</span>
+          </button>
+
+          <button id="saveBtn" class="btn btn-secondary" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-label">Save</span>
+          </button>
+        </div>
+
+        <div class="format-control">
+          <span class="format-control-label" id="formatControlLabel">Name format</span>
+          <div class="format-options" role="group" aria-labelledby="formatControlLabel">
+            <button class="format-option" type="button" data-format="operation" aria-pressed="true">Operation</button>
+            <button class="format-option" type="button" data-format="project" aria-pressed="false">Project</button>
+            <button class="format-option" type="button" data-format="station" aria-pressed="false">Station</button>
+            <button class="format-option" type="button" data-format="directive" aria-pressed="false">Directorate</button>
+            <button class="format-option" type="button" data-format="task-force" aria-pressed="false">Task Force</button>
+            <button class="format-option" type="button" data-format="initiative" aria-pressed="false">Initiative</button>
+          </div>
+        </div>
+
+        <p class="card-footnote">Everything happens in your browser. No cookies, no uploads, no exceptions.</p>
+        <noscript>
+          <p class="noscript">This generator needs JavaScript. The starting designation above is a static fallback.</p>
+        </noscript>
+      </article>
+    </section>
+
+    <section id="saved" class="archive" aria-labelledby="savedTitle">
+      <div class="archive-head">
+        <h2 id="savedTitle" class="archive-title">Saved designations</h2>
+        <p class="archive-meta"><span id="savedCount">0 saved</span><span>Local archive</span></p>
+      </div>
+
+      <div class="saved-area">
+        <ul id="savedList" class="saved-list" aria-label="Saved designations" hidden></ul>
+        <p id="emptySaved" class="empty-saved">No saved designations yet. Use <strong>Save</strong> to keep one here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><span class="footer-dot" aria-hidden="true"></span>NULL SECTOR</p>
+      <p class="footer-note">Fictional codenames generated locally. Not affiliated with any government agency.</p>
+      <p class="footer-end">End of document · © 2026 NULL SECTOR</p>
+    </div>
+  </footer>
+
+  <p id="saveStatus" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

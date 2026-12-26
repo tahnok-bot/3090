@@ -13,7 +13,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).parent
-UPDATED = "2026-12-24"
+UPDATED = "2026-12-25"
 
 SYSTEM = [
     ("GPU", "NVIDIA GeForce RTX 3090, 24 GiB, 350 W limit"),
@@ -119,6 +119,25 @@ MODELS = [
                      ("ctx-size", "262144"), ("flash-attn", "on"), *KV_Q8, ("parallel", "1"),
                      *BATCH, *MTP_SPEC, *QWEN_SAMPLE],
         "why": {"override-tensor": "Engram table in RAM", "spec-type": "Use the MTP head", **QWEN_SAMPLING},
+    },
+    {
+        "page": "nemotron-cascade-3-30b",
+        "name": "Nemotron Cascade 3 30B",
+        "base": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "gguf": "Xylolabs/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+        "quant": "Q4_1",
+        "files": [
+            ("Nemotron-Labs-Cascade-3-30B-A3B-Q4_1.gguf", "19.90 GB", "GPU", "e35cc7bddac9a4fd500baa1735b0973662da8593c02f9611c8635b2a52294733"),
+        ],
+        "speed": "nc3-262k.jsonl",
+        "measured": ("2026-12-24", "b13656-mix-68a3149"),
+        "draft": "—",
+        "vram": "21.4 GiB",
+        "resources": [("VRAM, whole GPU", "21.4 GiB", "24 GiB")],
+        "settings": [("n-gpu-layers", "99"), ("ctx-size", "262144"), ("flash-attn", "on"), *KV_Q8,
+                     ("parallel", "1"), *BATCH, ("temp", "1.0"), ("top-p", "0.95"), ("top-k", "0"),
+                     ("min-p", "0.0")],
+        "why": {k: "Model card" for k in ("temp", "top-p", "top-k")},
     },
     {
         "page": "muse-glimmer-1.5-30b",
